@@ -1,0 +1,29 @@
+# Question, dependencies and priority check
+
+Literature reviewed through 29 December 2026. The review found no prior proof of both limits under the stated corner hypotheses and no matching evaluation of the hard cutoff in terms of the two planar determinants. This is a search result with incomplete coverage. No priority certification is possible.
+
+## Source of the question
+
+Kurt Johansson and Fredrik Viklund, [Coulomb gas and the Grunsky operator on a Jordan domain with corners](https://doi.org/10.1007/s00222-026-01417-5), Inventiones mathematicae 245 (2026), 631–704. Numbering here follows the [arXiv v2 text](https://arxiv.org/pdf/2309.00308v2).
+
+- [Conjecture 1.8 and the ensuing discussion](https://arxiv.org/pdf/2309.00308v2#page=7) distinguish the two finite limits from a further question on zeta determinants. The limits concern Theorems 1.3 and 1.6. In their normalization the second one is twice the constant denoted by F in this manuscript.
+- Their Theorems 1.3, 1.4 and 1.6 give the logarithmic terms. Theorem 1.7, Lemmas 2.5 and 4.5, the determinant identity in Proposition 1.1, and equation (1.8) are key inputs. This manuscript uses the same normalized free energy and the same outer projection. Changing the inner index in that projection changes the question.
+- Conjecture 1.12, including its [MathDB entry](https://mathdb.com/p/ybcd5d05a6ca/the-fekete-pommerenke-energy-conjecture-for-coulomb-gases-on), concerns maxima on a fixed curve. It is a separate question from the energy along exterior equipotentials here.
+
+## Closest work considered
+
+|Topic|Comparison|
+|---|---|
+|Homogeneous kernels|[Pushnitski, Lemma 5.1](https://arxiv.org/pdf/2103.12642) gives an important discrete versus continuous comparison for Hardy kernel matrices. Here several modulated corner terms interact. Sections 3–5 treat the open paths of the real resolvent together with the trace cycles, recovering the cutoff dependence. [Gebert and Küttler](https://arxiv.org/abs/2609.00255) study different Hilbert-type determinants.|
+|Deleting disks about vertices|[Brolin, `3.2](https://kth.diva-portal.org/smash/get/diva2%3A1859952/FULLTEXT01.pdf#page=22) already considered this regularization for polygons. Section 8 compares it to a specific conformal rounding. The corner scale involves both the exterior coefficient and the conformal radius computed in Section 6.|
+|Zeta determinants|[Aurell and Salomonson](https://arxiv.org/abs/hep-th/9304031), [Kokotov and Korikov](https://arxiv.org/abs/2503.13718) and [Kalvin](https://arxiv.org/abs/2610.35383) provide polygon determinant results. [Kalvin on Neumann jump determinants](https://arxiv.org/pdf/2607.23912#page=2) explicitly discusses the distinction between mirror doubles and the planar problem. Here the two complementary angles generally differ. No general jump-determinant gluing conjecture is claimed.|
+|Conformal anomaly and local surgery|The proof uses [Aldana, Kirsten and Rowlett](https://arxiv.org/abs/2010.02776) and [Krusell](https://arxiv.org/abs/2501.07682) after the corner points have been separated out. [Dubédat](https://arxiv.org/abs/0712.3018) and [Peltola and Wang](https://arxiv.org/abs/2006.08574) are precedents for the relative determinant and Brownian loop argument. The manuscript proves a uniform small-time estimate for the varying caps.|
+|Loewner energy|[Wang](https://arxiv.org/abs/1802.01999) gives the smooth determinant framework. [Krusell](https://arxiv.org/abs/2410.08969) treats a chordal renormalization. Also compared were work on [welding](https://arxiv.org/abs/2604.16737), [multiply connected domains](https://arxiv.org/abs/2611.16503) and [Möbius energy](https://arxiv.org/abs/2611.41436). The criterion in Section 10 relies on the usual [Takhtajan–Teo results](https://arxiv.org/abs/math/0406408) after local removal of marked corners.|
+|Other ensembles|[Byun, Hedenmalm, Wennman and Yoo](https://arxiv.org/pdf/2612.34400#page=3) impose regularity and nondegeneracy hypotheses on the potential and droplet. [Noda](https://arxiv.org/abs/2609.25307) studies rotationally symmetric hard walls. [Johansson and Wolfs](https://arxiv.org/abs/2609.20675) and [Courteaut, Johansson and Viklund](https://arxiv.org/abs/2504.19887) consider one-dimensional supports.|
+|The two-arc computation|The [Meixner–Pollaczek generating function](https://dlmf.nist.gov/18.23.E7), Darboux's method and the quadratic Szegő term are classical. [Slavnov](https://arxiv.org/abs/1005.5047) studies generalized sine kernels on the line. [Lambert, Theorem 1.2](https://arxiv.org/pdf/1510.03641#page=6) connects sine asymptotics with mesoscopic fluctuations. Section 11 gives a direct argument for the symmetric weight with logarithmic density, including the Gamma phase in the mean, and uses it to calculate the corner correction. No broad priority claim for linear statistics is intended.|
+
+## Search scope and limitations
+
+Searches used author and title variants, the conjecture numbers, Grunsky determinant, Coulomb gas, reduced free energy, Jordan corners, Fekete–Pommerenke energy, Loewner equipotentials, physical finite part, sector determinant, Neumann jump, strong Szegő, Meixner–Pollaczek, generalized sine kernel and related terms. Checks included author publication lists, web and arXiv full-text indexes, [OpenAlex citing records](https://api.openalex.org/works?filter=cites:W4386436016&per_page=100), Semantic Scholar, Crossref, DataCite, MathDB and publicly indexed repositories. Overlapping citation lists were used to find papers, without treating record counts as evidence of originality.
+
+Some requests failed or were rate-limited, including some Zenodo searches. Preprints, theses, differently phrased results, unpublished solutions and unindexed uploads can be missed. Where publisher text was unavailable, the comparison used the linked public version, bibliographic metadata or abstracts. We have not obtained any external referee report.

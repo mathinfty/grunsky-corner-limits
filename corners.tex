@@ -1,0 +1,1694 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{15,74,108}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Finite parts of the Grunsky determinant and the Loewner and Fekete-Pommerenke energies at corners}}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\Zp}{\mathbb N}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Mc}{\mathcal C}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\E}{\mathcal E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\D}{\mathbb D}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\capd}{\operatorname{cap}}
+\newcommand{\EE}{\mathcal D}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\PS}[1]{\mathfrak p_{#1}}
+\newcommand{\Iraw}{I_{\rm fp}^L}
+\newcommand{\LD}{\mathfrak d}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZQ}{\mathcal Z}
+\newcommand{\Sph}{\widehat{\C}}
+\title{Finite parts of the Grunsky determinant and the\\ Loewner and Fekete--Pommerenke energies at corners}
+\author{}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove both limits in Conjecture~1.8 of Johansson and Viklund for piecewise analytic Jordan domains, with power remainders. We also compute the corresponding finite part of the Loewner energy along exterior equipotentials. The hard Grunsky cutoff differs from this smooth cutoff by a strictly positive sum of single-corner terms in the negative log determinant. We evaluate the correction by one-dimensional integrals using a strong Szeg\H{o} limit for the Meixner--Pollaczek weight. We express the hard-cutoff limit through a relative zeta determinant of the interior and exterior Dirichlet Laplacians, exterior corner coefficients and explicit universal angle functions. The proof compares the rounded corner with a power image of a half-plane and uses a conformal inclusion-exclusion identity for Brownian loops. For the Fekete--Pommerenke energy we give a separate formula by ordinary Dirichlet minimization, including an extended-real limit on Jordan curves with prescribed local corner expansions. If the marked corners have analytic sides but the rest of the boundary is arbitrary, we prove that all three finite parts exist simultaneously or all three remainders tend to positive infinity. The criterion is square integrability of the exterior pre-Schwarzian after subtracting the marked poles.
+\end{abstract}
+
+\section{Results}
+\subsection{The two limits and a third finite part}
+How much of the free energy of a hard-wall Coulomb gas remains after one removes the equilibrium term and the logarithmic cost of the corners? Johansson and Viklund \cite{JV} determined the logarithmic term and asked whether the remainder converges. We identify the limit and separate its dependence on the cutoff from its dependence on the two complementary domains.
+
+Let $D$ be a bounded Jordan domain as in \cite[Theorem 1.3]{JV}. Its boundary consists of finitely many regular analytic arcs with corners of interior angles $\pi\alpha_p$, where $0<\alpha_p<2$ and $\alpha_p\ne1$. Use the exterior angles $\pi\gamma_p$ and write
+\[
+ \gamma_p=2-\alpha_p,\qquad \beta_p=\gamma_p-1,\qquad
+ a_D=\frac16\sum_p(\alpha_p+\alpha_p^{-1}-2),\qquad
+ b_D=\sum_p\frac{\beta_p^2}{\gamma_p}.
+\]
+Let $g$ be the exterior conformal map from the exterior unit disk $\D^*$ to $D^*$, normalized by $g(z)=cz+O(1)$ at infinity with $c>0$ the logarithmic capacity of $\overline D$, $\eta_r$ the image of $\T$ under $g(rz)/r$, and $B$ the exterior Grunsky matrix
+\[
+ \log\frac{g(z)-g(w)}{c(z-w)}=-\sum_{j,k\ge1}\frac{B_{jk}}{\sqrt{jk}}z^{-j}w^{-k}
+ \qquad (|z|,|w|>1).
+\]
+Write $P_n$ for the projection onto indices $1,\ldots,n$. In the notation of \cite[(1.1), Proposition 1.1]{JV}, with $\dd A$ planar Lebesgue measure,
+\begin{align*}
+ Z_n(D)&=\frac1{n!}\int_{D^n}\prod_{i<j}|w_i-w_j|^2\prod_j\dd A(w_j),\\
+ L_n(D)&=-\log\frac{n!\,Z_n(D)}{\pi^n c^{n(n+1)}}=-\log\det(I-P_nBB^*P_n).
+\end{align*}
+In particular the inner index in $BB^*$ is unbounded.
+
+We use the energy normalizations of \cite[(1.7), (1.12)]{JV}. On a smooth curve enclosing zero let $f,g$ denote its interior and exterior maps, with $f(0)=0$, $f'(0)>0$ and $g'(\infty)>0$. Write $\EE_U(v)=\pi^{-1}\int_U|\nabla v|^2\dd A$. Then
+\begin{align*}
+ I^L&=\EE_{\D}(\log|f'|)+\EE_{\D^*}(\log|g'|)+4\log(f'(0)/g'(\infty)),\\
+ I^F&=\EE_{\C}(V),
+\end{align*}
+where $V=\log|(g^{-1})'|$ on the exterior, extended harmonically through the interior with the same boundary values. These definitions apply to each $\eta_r$, after translation if necessary.
+
+\begin{theorem}\label{thm:main}
+For finite real constants $C_D,C_D^{\rm ext},F_D$ and some $\delta>0$, the following hold as $n\to\infty$ or $r\downarrow1$:
+\begin{align}
+ -\log\det(I-P_nBB^*P_n)&=a_D\log n+C_D+O(n^{-\delta}),\label{eq:hard}\\
+ I^L(\eta_r)/12&=a_D\log(1/(r-1))+C_D^{\rm ext}+O((r-1)^\delta),\label{eq:ext}\\
+ I^F(\eta_r)/2&=b_D\log(1/(r-1))+F_D+O((r-1)^\delta).\label{eq:FP}
+\end{align}
+The difference $C_D^{\rm ext}-C_D$ is a sum of single-corner quantities depending only on the angles, and is strictly less than $-(\gamma_{\rm E}+\log4)a_D$ whenever there is at least one corner, where $\gamma_{\rm E}$ is Euler's constant.
+\end{theorem}
+After translation we may suppose $0\in D$ since the quantities here are translation invariant. By \cite[Proposition 1.1]{JV}, \eqref{eq:hard} is the first assertion of their Conjecture 1.8. The second is \eqref{eq:FP}, since $\beta_p^2/\gamma_p=\gamma_p+\gamma_p^{-1}-2$. Equation \eqref{eq:ext} is the corresponding refinement of \cite[Theorem 1.4]{JV}. For a single unmodulated homogeneous matrix, a related trace-norm comparison between discrete and continuous models appears in Pushnitski \cite[Lemma 5.1]{P}. Our proof uses the logarithmic change of variables in the constant-phase terms and a dyadic estimate at one oscillating vertex for the other terms.
+
+
+\subsection{The zeta determinant in the hard cutoff}
+The discussion following \cite[Conjecture 1.8]{JV} asks how the reduced free energy relates to zeta-regularized Laplacian determinants. Here is one answer. Temporarily rescale so $c=1$. Write
+\[
+ \LD_h(U)=\log\det\nolimits_\zeta\Delta_{U,h}
+\]
+for the positive Dirichlet Laplacian with the Friedrichs extension, omitting $h$ for the Euclidean metric. On the sphere choose a smooth conformal metric $h$ equal to the Euclidean metric near $\overline D\cup\overline\D$. Put
+\[
+ \log\ZQ(D)=\LD(D)-\LD(\D)+\LD_h(D^*)-\LD_h(\D^*).
+\]
+For corners $w_p$ with prevertices $z_p=g^{-1}(w_p)$ the exterior expansion reads
+\[
+ g(z_p e^s)=w_p+A_p s^{\gamma_p}(1+o(1)),\qquad \Re s>0,\qquad A_p\ne0.
+\]
+Define two functions of an angle divided by $\pi$, for $0<a<2$,
+\[
+ \RR_a=\left(\frac{2a\,\Gamma(2/a)}{\Gamma(1/a)^2}\right)^a,
+ \qquad K(a)=-5\log a-12\big(\LD(S_a)-\LD(S_1)\big),
+\]
+where $S_a=\{z:0<|z|<1,\ |\arg z|<\pi a/2\}$ is a finite sector. The sector determinants have explicit Barnes zeta formulas \cite[(3.4)]{AKR}.
+
+A third angle function measures the difference of cutoffs. For $0<\gamma<2$ put
+\[
+ \mathbf c_\gamma(v)=\frac{-\gamma\sin(\pi\gamma)}
+ {2\pi(\cosh(\gamma v)-\cos(\pi\gamma))}.
+\]
+For $y_1=y_{2m+1}=0$ let $b_o$ and $b_e$ be the maxima over odd and even indices, respectively, in $1,\ldots,2m$. Define
+\begin{equation}\label{eq:angle}
+ \mathcal T(\gamma)=\sum_{m\ge1}\frac1m\int_{\R^{2m-1}}
+ \left[\gamma_{\rm E}+\log\left(2\sum_{j=1}^{2m} e^{y_j}\right)
+                 -\frac{b_o+b_e}2\right]
+ \prod_{j=1}^{2m}\mathbf c_\gamma(y_{j+1}-y_j)\dd y_2\cdots\dd y_{2m}.
+\end{equation}
+Each nontrivial angle has a strictly positive contribution, and the tail decreases exponentially for fixed $\gamma$. Corollary~\ref{cor:oned} evaluates the whole series using only one-dimensional integrals. We obtain that formula from the exact compression of a multiplication operator on a two-arc domain and a strong Szeg\H{o} limit, Theorem~\ref{thm:mp}.
+
+\begin{theorem}\label{thm:complete}
+For the capacity-one normalization the quotient $\ZQ(D)$ is independent of the indicated metric. The constants in Theorem~\ref{thm:main} satisfy
+\begin{align}
+ C_D^{\rm ext}&=-\log\ZQ(D)
+  +\frac1{12}\sum_p\left[
+   \frac{2\beta_p^2}{\alpha_p\gamma_p}
+    \log\frac{\alpha_p^2}{|A_p|\RR_{\gamma_p}}-K(\alpha_p)-K(\gamma_p)
+              \right],\label{eq:totalext}\\
+ C_D&=C_D^{\rm ext}+\sum_p\mathcal T(\gamma_p).
+ \label{eq:totalhard}
+\end{align}
+\end{theorem}
+For arbitrary $c$ use this theorem on $D/c$ with coefficients $A_p/c$. Both finite parts in the theorem are invariant under this rescaling. The exterior determinant in the quotient also has a definition using bounded planar annuli, proved in Theorem~\ref{thm:bridge}.
+
+
+\subsection{Local assumptions and a converse}
+A further part of the discussion after \cite[Conjecture 1.8]{JV} concerns regularity. Theorem~\ref{thm:rough} assumes analytic sides only in neighborhoods of the marked corners. On the rest of the boundary the Jordan condition suffices for a dichotomy. The three remainders in Theorem~\ref{thm:main} converge to real numbers if
+\[
+ \frac{g''}{g'}-\sum_p\frac{\beta_p z_p}{z(z-z_p)}\in L^2(\D^*),
+\]
+and otherwise all three tend to $+\infty$. There is no rate assertion in this generality. This is a version with marked corners of the Weil--Petersson criterion in \cite[Theorem 1.2]{JV}. The proof localizes the model Grunsky matrices in disk coordinates and identifies the remaining Hilbert--Schmidt condition after rounding the marked corners.
+
+\subsection{Relation to earlier regularizations}
+For straight-sided polygons, Brolin \cite[pp.~22--24]{Brolin} already introduced the regularization obtained by deleting disks about the physical vertices, and considered the resulting Schwarz--Christoffel integrals. We use that cutoff with disk radii normalized by capacity and derive its comparison to exterior equipotentials, the finite Grunsky determinant and the zeta quotient. For a chordal setting with a force point see Krusell \cite{Kr}, who relates a renormalized Dirichlet integral and determinant differences to the $\rho$-Loewner energy.
+
+The Dirichlet determinant of a flat polygon has long been studied. Aurell and Salomonson \cite{AS} derived explicit formulas, and Kalvin \cite{KP} gave a proof via the conical double. Kokotov and Korikov \cite{KK} obtained a variational formula for convex polygons. Our determinant calculation also allows curved analytic sides and compares the two complementary domains of the same planar curve. It uses the ordinary sector determinants and the Brownian loop interpretation of a determinant ratio. It does not require a definition of the zeta determinant of a jump operator on a cut through conical points.
+
+\subsection{Structure of the proof}
+Sections~\ref{sec:operators}--\ref{sec:cutoffs} prove Theorem~\ref{thm:main} and \eqref{eq:totalhard} by estimates on sums indexed by paths and cycles, followed by analytic continuation in a spectral parameter. The rounded sector in Section~\ref{sec:model} is the common local model in the two geometric energy calculations.
+ Theorem~\ref{thm:fp} gives a geometric expression for $F_D$ and proves the corresponding extended-real limit on much rougher Jordan curves. In particular Corollary~\ref{cor:qc} gives a regularity criterion in terms of the logarithmic derivative of the exterior map. Theorem~\ref{thm:L} compares the exterior equipotential limit to the physical disk finite part $\Iraw(D)$ and Theorem~\ref{thm:bridge} computes this finite part in terms of zeta determinants. Combining \eqref{eq:lo:main} at $c=1$ with \eqref{eq:ze:main}, and using $12 C_D^{\rm ext}$ for the finite part in the Loewner normalization, gives \eqref{eq:totalext}. These geometric arguments are independent of the operator estimates.
+
+\section{Operator identities and cutoff profiles}\label{sec:operators}
+\subsection{Input and normalizations}
+The results below use only strict contraction, symmetry and the following coefficient bounds, so the operator conclusions also apply to any matrix and vector satisfying them. The prevertices $z_p\in\T$ are distinct. Write $U_p=\operatorname{diag}(z_p^k)$ and abbreviate $\mathbf c_{\gamma_p}$ as $c_p$ in Sections~\ref{sec:operators}--\ref{sec:cutoffs}. Set
+\[
+ K_p(x,y)=\frac{c_p(\log(y/x))}{\sqrt{xy}}\quad (x,y>0).
+\]
+Use $K_p$ for the matrix sampled at positive integers and $\KK_p$ for the integral operator on $L^2(\R_+,\dd x)$. We have
+\begin{equation}\label{eq:symbol}
+ |c_p(s)|+|c_p'(s)|\le C e^{-\gamma_p|s|},\qquad
+ \int c_p=\beta_p,\qquad \|c_p\|_1=|\beta_p|<1 .
+\end{equation}
+The integral follows by substituting $v=e^{\gamma_ps}$ and integrating the elementary rational function. The kernel $c_p$ has constant sign. Under $f(x)\mapsto e^{u/2}f(e^u)$ the continuum operator becomes convolution by $c_p$, so $\|\KK_p\|\le|\beta_p|$. The sampled matrix is bounded by Schur's test with weights $k^{-1/2}$, splitting at $\ell=k$ in $\sum_\ell |c_p(\log(\ell/k))|/\ell$.
+
+The Grunsky matrix satisfies $B^t=B$ and $\|B\|<1$ since these curves are quasicircles. Put $\rho=\min(\{1\}\cup\{\gamma_p\}_p)$. By \cite[Theorem 1.7]{JV},
+\begin{equation}\label{eq:remainder}
+ B=\sum_p U_p K_p U_p+R,\qquad
+ |R_{k\ell}|\le C\frac{\sqrt{k\ell}}{k+\ell}
+ \left(\frac1{k^\rho\ell}+\frac1{k\ell^\rho}\right).
+\end{equation}
+Let $d$ denote the sequence of coefficients of $\log g'$ multiplied by $-\sqrt{k}$, omitting the constant. By \cite[Lemma 4.5]{JV},
+\begin{equation}\label{eq:vector}
+ d_k=\sum_p \beta_p z_p^k/\sqrt k+w_k,\qquad |w_k|\le Ck^{-(1+\rho)/2}.
+\end{equation}
+Indeed on the exterior equipotential the coefficients $d_k$ acquire the factor $r^{-k}$, which cancels in the estimate. On the same equipotential $B$ becomes $D_t B D_t$ where $t=\log r$, $D_t=\operatorname{diag}(e^{-tk})$. Thus the known Loewner determinant and Fekete--Pommerenke identity \cite[(1.8), Lemma 2.5]{JV} give
+\begin{align}
+ I^L(\eta_r)/12&=-\log\det(I-D_t B D_t^2B^*D_t),\label{eq:il}\\
+ I^F(\eta_r)/2&=\ip{D_t d}{(I+D_tB\Mc D_t)^{-1}D_t d}_{\R},\label{eq:if}
+\end{align}
+where $\Mc$ is entrywise complex conjugation. The real inner product is the real part of the complex inner product. Indeed $B\Mc$ has real block entries $\Re B,\Im B$ in its first row and $\Im B,-\Re B$ in its second, so it is self-adjoint over the reals. This use of the energy identities only concerns analytic curves $\eta_r$ for $r>1$. Finally $\log(1/t)-\log(1/(r-1))=O(r-1)$.
+
+\subsection{General cutoffs}
+Let $\MM$ consist of nonincreasing $f:(0,\infty)\to[0,1]$ such that for some $\lambda>0$
+\[
+ 1-f(x)=O(x^\lambda)\quad(x\downarrow0),\qquad
+ f(x)=O(x^{-\lambda})\quad(x\to\infty).
+\]
+Set $p_0(x)=\1_{(0,1]}(x)$, $e_0(x)=e^{-x}$ and $D_t(f)=\operatorname{diag}(f(tk))$. For $f\in\MM$, $g_0\in\MM\cup\{1\}$ write
+\begin{align*}
+ Q_t(f,g_0)&=D_t(f) B D_t(g_0)^2 B^*D_t(f),\\
+ L_t(f,g_0)&=-\log\det(I-Q_t(f,g_0)),\\
+ F_t(f)&=\ip{D_t(f)d}{(I+D_t(f)B\Mc D_t(f))^{-1}D_t(f)d}_{\R}.
+\end{align*}
+The arguments below prove, for some $\delta>0$ depending on the data,
+\begin{align}
+ L_t(f,g_0)&=a_D\log(1/t)+C_D(f,g_0)+O(t^\delta),\label{eq:generalL}\\
+ F_t(f)&=b_D\log(1/t)+F_D(f)+O(t^\delta).\label{eq:generalF}
+\end{align}
+In particular \eqref{eq:hard} uses $(p_0,1)$ at $t=1/n$, and \eqref{eq:ext}--\eqref{eq:FP} use only $e_0$ at $t=\log r$. The constants in Theorem~\ref{thm:main} are $C_D(p_0,1),C_D(e_0,e_0)$ and $F_D(e_0)$.
+
+\section{A summation lemma}
+The graph below is either a path on $N\ge1$ vertices or a cycle on $N\ge2$ vertices, with the two parallel edges retained when $N=2$. Give each edge $ij$ a differentiable function $c_{ij}$ satisfying
+\[
+ |c_{ij}(v)|+|c'_{ij}(v)|\le C e^{-\nu|v|},\qquad \nu>0.
+\]
+Use an arbitrary fixed orientation for each edge. Write $y=(y_1,\ldots,y_N)$, and put
+\[
+ G(y)=\prod_{ij} c_{ij}(y_j-y_i),\quad
+ W_\nu(y)=\prod_{ij} e^{-\nu |y_j-y_i|},\quad
+ \Delta=\max_i y_i-\min_i y_i.
+\]
+An empty product is one. Choose cutoffs $w_i$ from a fixed finite subset of $\MM\cup\{1\}$, with at least one nonconstant cutoff. For $T=\log(1/t)>0$, $k_i\in\Zp=\{1,2,\ldots\}$ put
+\[
+ P_t(k)=\prod_i w_i(tk_i),\qquad
+ \log k=(\log k_1,\ldots,\log k_N).
+\]
+Define
+\begin{equation}\label{eq:H}
+ H_w(y)=\int_{\R}\left(\prod_i w_i(e^{s+y_i})-\1_{\{s\le0\}}\right)\dd s .
+\end{equation}
+With $y_1=0$ one has $|H_w(y)|\le C N(1+\Delta)$ by the two power bounds. In fact the product differs from one by at most $CN e^{\lambda(s+\max y_i)}$ far to the left, and is at most $Ce^{-\lambda(s+\min y_i)}$ far to the right, taking a common $\lambda>0$.
+
+\begin{lemma}\label{lem:sum}
+Let the phases $\omega_i$ range over a fixed finite subset of $\T$ and set $\Omega(k)=\prod_i\omega_i^{k_i}$. Allow a remainder $E(k)$ independent of $t$ and of the cutoff profiles and satisfying
+\[
+ |E(k)|\le C^N W_\nu(\log k)\sum_i k_i^{-\nu}.
+\]
+For each $0<\tau<\min(\lambda,\nu,1)$ there is $A>1$, uniform in $N$ and the allowed data with the above bounds, such that
+\begin{align}
+ &\sum_{k\in\Zp^N}P_t(k)\left[\Omega(k)G(\log k)+E(k)\right]\prod_{i=1}^N\frac1{k_i}\notag\\
+ &\quad=c_*+\1_{\{\omega_1=\dots=\omega_N=1\}}
+ \int_{\R^{N-1}}G(y)\left(T+\min_i y_i+H_w(y)\right)\dd y'
+ +O(A^N e^{-\tau T}).\label{eq:graph}
+\end{align}
+Here $y_1=0$, $\dd y'=\dd y_2\cdots\dd y_N$ and a zero-dimensional integral is evaluation. The constant $c_*$ is independent of the cutoffs. The absolute value of $c_*$ and both coefficients of the integrated affine function of $T$ are bounded in modulus by $A^N$.
+\end{lemma}
+
+\begin{proof}
+We may increase $A$ from line to line. For $\eta>0$,
+\[
+ \sup_{x\ge1}\sum_{j\ge1}\frac1j\,e^{-\eta|\log(j/x)|}<\infty,
+ \qquad \int_\R e^{-\eta |u|}\dd u=2/\eta.
+\]
+Fixing any one vertex, we can therefore sum $W_\eta(\log k)$ over all others with weights $1/k_j$ at a cost at most $A^N$. Take a spanning tree, discard the other edge factors and remove leaves successively toward the fixed root. The same holds for integration in the $y_j$. Since $\Delta$ is bounded by the sum of the absolute differences along the tree,
+\[
+ e^{\tau\Delta}W_\nu(y)\le W_{\nu-\tau}(y).
+\]
+These estimates bound the two integrated coefficients as claimed. They also prove absolute convergence of the left side of \eqref{eq:graph}, with bound $A^N(1+T)$, by taking a root at any nonconstant cutoff.
+
+The terms with $E$ may be summed with all cutoffs replaced by one at cost $O(A^Ne^{-\tau T})$. Indeed,
+\[
+ 0\le1-P_t(k)\le C t^\tau\sum_j k_j^\tau,
+ \qquad k_j^\tau\le k_i^\tau e^{\tau\Delta(\log k)} .
+\]
+With the gain $k_i^{-\nu}$ take vertex $i$ as root. After removing the other vertices one sums $k_i^{-1-\nu+\tau}$, and factors polynomial in $N$ are absorbed in $A^N$. The same reasoning works for a gain $k_i^{-1}$.
+
+Suppose $\omega_i\ne1$. Freeze all indices other than $k_i$, and group $k_i$ in blocks $[K,2K)$ for $K=2^\ell$, $\ell\ge0$. The function
+\[
+ x\longmapsto x^{-1}G(\log(k_1,\ldots,k_{i-1},x,k_{i+1},\ldots,k_N))
+\]
+has supremum plus total variation on this block bounded by $A^N K^{-1}W_\nu(\log k|_{k_i=K})$, by differentiation, since at most two edges meet the vertex. Partial sums of $\omega_i^{k_i}$ are uniformly bounded. Summation by parts gives the same bound, up to a constant, for the uncut oscillatory block. For the difference with the cutoff block, the extra factor $1-P_t$ has supremum plus variation at most
+\[
+ C t^\tau\left(K^\tau+\sum_{j\ne i} k_j^\tau\right)
+\]
+on this block by monotonicity. Thus after summing the other variables the error is bounded by $A^N t^\tau\sum_{K=2^\ell}K^{-1+\tau}$. The uncut block sums are absolutely summable as blocks by the same argument without the extra factor. They define a cutoff-independent constant.
+
+We may now suppose that all phases are one. Compare the sum for $G$ to
+\[
+ \int_{[1,\infty)^N}P_t(x)G(\log x)\prod_i\frac{\dd x_i}{x_i}.
+\]
+First use $P_t(k)$ throughout each unit cell $\prod_i[k_i,k_i+1)$. By varying one coordinate at a time, the oscillation of $G(\log x)\prod_i x_i^{-1}$ on that cell is at most
+\[
+ A^N W_\nu(\log k)\left(\sum_i\frac{1}{k_i}\right)\prod_j k_j^{-1}.
+\]
+Here the changes in each edge difference are bounded by $2\log 2$. The gain argument gives a cutoff-independent constant and an error of the claimed size. To vary the cutoff across the cell, bound $P_t(k)-P_t(x)$ by
+$\sum_i (w_i(t k_i)-w_i(t(k_i+1)))$. Each such term costs $O(A^N t^\tau)$ after summation since, with $i$ as root, the bound remaining on a dyadic block is
+\[
+ \sum_{j=K}^{2K-1}\frac{w_i(tj)-w_i(t(j+1))}{j}
+ \le \frac{1-w_i(2tK)}{K}\le C t^\tau K^{-1+\tau}.
+\]
+This also accommodates arbitrary admissible values at jumps.
+
+Finally use coordinates $\log x_i=a+y_i$, $y_1=0$ and $s=a-T$. At fixed $y$ the integral of the cutoff over $a\ge-\min_i y_i$ is exactly
+\[
+ T+\min_i y_i+H_w(y)+
+ \int_{-\infty}^{-T-\min_i y_i}\left(1-\prod_i w_i(e^{s+y_i})\right)\dd s.
+\]
+Indeed the two sides have identical derivatives in the lower endpoint almost everywhere and agree at endpoint zero. The final integral is at most $CN e^{-\tau T+\tau\Delta}$ by the cutoff bound, hence contributes $O(A^N e^{-\tau T})$ by the tree estimate. This proves the lemma.
+\end{proof}
+
+\section{Application to the two energies}
+Write $D_f=D_t(f)$ and abbreviate $Q_t=Q_t(f,g_0)$. The rows of $B$ have norm $O(k^{-1/2})$ by \eqref{eq:symbol}--\eqref{eq:remainder}. Thus $D_fB$ is Hilbert--Schmidt, $Q_t$ is positive trace class and
+\[
+ \tr Q_t+\|D_f d\|^2=O(1+T),\qquad
+ \|Q_t\|\le\|B\|^2,\qquad \|D_fB\Mc D_f\|_{\R}\le\|B\|<1 .
+\]
+We study the traces $\tr(Q_t^m)$ for $m\ge1$ and the real moments
+\[
+ M_m(t)=\ip{D_f d}{(D_f B\Mc D_f)^m D_f d}_\R,\qquad m\ge0.
+\]
+Set $\widetilde B_{ij}=\sqrt{ij}\, B_{ij}$, $\widetilde d_i=\sqrt i\,d_i$. The rescaled coefficients are
+\begin{align*}
+ \widetilde B_{ij}&=\sum_p z_p^{i+j} c_p(\log(j/i))
+             +O(\max(i,j)^{-\rho}),\\
+ \widetilde d_i&=\sum_p\beta_p z_p^i+O(i^{-\rho/2}).
+\end{align*}
+In fact $(i^{1-\rho}+j^{1-\rho})/(i+j)\le 2\max(i,j)^{-\rho}$. With $\nu=\rho/2$ one has
+$\max(i,j)^{-\rho}\le i^{-\nu}e^{-\nu|\log(j/i)|}$.
+
+Expanding a trace gives a cycle of $2m$ vertices. The vertex weights alternate between $f^2$ and $g_0^2$, the edge factors between $\widetilde B_{k_j,k_{j+1}}$ and its conjugate, where $k_{2m+1}=k_1$. In both this expansion and the next, the normalization leaves a weight $\prod_j k_j^{-1}$. Symmetry of $B$ allows this orientation. A moment gives a path of $m+1$ vertices with weights $f^2$ at every vertex, multiplying the real part of
+\[
+ \overline{\widetilde d_{k_1}}
+ \left(\prod_{j=1}^m \Mc^{j-1}(\widetilde B_{k_j,k_{j+1}})\right)
+ \Mc^m(\widetilde d_{k_{m+1}}).
+\]
+Here $\Mc$ acts on the single scalar in parentheses. For $m=0$ both endpoint factors occur at one vertex. These expansions can first be made with finitely many indices. Absolute convergence follows from the tree estimate with cutoffs. The matrix expressions converge as well, by Hilbert--Schmidt approximation for $D_fB$, and norm approximation for $D_f d$.
+
+Expand the rescaled coefficients in each product. Any term using a remainder satisfies the gain bound of Lemma~\ref{lem:sum}, so it contributes a cutoff-independent constant and an exponentially small error in $T$. Otherwise each edge, and each endpoint factor on a path, carries a corner label. Each phase is a product of two mutually opposite powers at the same vertex, with bases the two incident prevertices. Thus it equals one identically exactly when the incident labels agree. As the graph is connected and the prevertices are distinct, all phases are trivial precisely when there is just one label $p$. For that label the functions in Lemma~\ref{lem:sum} are
+\begin{align}
+ G_{p,m}^\circ(y)&=\prod_{j=1}^{2m}c_p(y_{j+1}-y_j),\qquad y_{2m+1}=y_1,\label{eq:cycle}\\
+ G_{p,m}^{-}(y)&=\beta_p^2\prod_{j=1}^m c_p(y_{j+1}-y_j).\label{eq:path}
+\end{align}
+The factor $\beta_p^2$ in \eqref{eq:path} comes from the two endpoints. Integrating over $y'$ with $y_1=0$ gives $c_p^{*2m}(0)$ and $\beta_p^{m+2}$ respectively. Here $*$ denotes convolution on $\R$. In particular the moment and trace coefficients are real. The number of terms is bounded exponentially in $m+1$ since there are only finitely many corners.
+
+\subsection{Continuation of the estimates}
+Define analytic functions by their scalar series
+\begin{align*}
+ \mathcal L_T(z)&=\sum_{m\ge1}\frac{z^m}{m}\tr(Q_t^m),
+ & a(z)&=\sum_p\sum_{m\ge1}\frac{z^m}{m}\,c_p^{*2m}(0),\\
+ \mathcal F_T(z)&=\sum_{m\ge0}(-z)^m M_m(t),
+ & b(z)&=\sum_p\frac{\beta_p^2}{1+z\beta_p}.
+\end{align*}
+At $z=1$ the left column gives $L_t(f,g_0)$ and $F_t(f)$ by the log determinant and Neumann series. Using scalar series avoids any issue about complex parameters in real Hilbert space. Choose $R>1$ with $R\|B\|<1$ and $R|\beta_p|<1$ for every $p$. The functions
+\[
+ H_T(z)=\mathcal L_T(z)-T a(z)\qquad\text{or}\qquad
+ H_T(z)=\mathcal F_T(z)-T b(z)
+\]
+are analytic on a neighborhood of $|z|\le R$ and bounded there on the closed disk by $C(1+T)$. For $a(z)$ use $|c_p^{*2m}(0)|\le\|c_p\|_\infty|\beta_p|^{2m-1}$.
+
+By the lemma, on a sufficiently small disk $|z|\le r_0<1$ the functions $H_T(z)$ converge with error $O(e^{-\tau T})$ to a convergent series of constant terms. Indeed the error and constant bounds at order $m$ are $A^{m+1}e^{-\tau T}$ and $A^{m+1}$ after increasing $A$ to cover the expansions. For any $1<R_1<R$ set
+\[
+ \theta=\frac{\log(R/R_1)}{\log(R/r_0)}.
+\]
+Hadamard's three-circles theorem applied to $H_{T+u}-H_T$, $0\le u\le1$, yields
+\[
+ \sup_{|z|\le R_1}|H_{T+u}(z)-H_T(z)|
+ \le C e^{-\tau\theta T}(1+T)^{1-\theta}.
+\]
+Summing unit steps and a final fractional step proves uniform convergence on $|z|\le R_1$ to an analytic limit in the open disk, with error $O(e^{-\delta T})$ for any $0<\delta<\tau\theta$. This argument allows jumps in the cutoff functions.
+
+At $z=1$ we have $b(1)=b_D$. To evaluate $a(1)$, suppress the corner subscript and set $\sigma(\xi)=\int_\R e^{i\xi v}c(v)\dd v$. By Fourier inversion, the contribution of this corner to $a(1)$ is
+\[
+ \sum_{m\ge1}\frac{c^{*2m}(0)}{m}
+ =-\frac1{2\pi}\int_\R\log(1-\sigma(\xi)^2)\dd\xi .
+\]
+The interchange follows from $\sigma\in L^2$ and $|\sigma|\le|\beta|<1$. The transform is
+\[
+ \sigma(\xi)=\frac{\sinh(\beta\pi\xi/\gamma)}{\sinh(\pi\xi/\gamma)}.
+\]
+To see this, write $\theta=\pi\gamma$, $a=|\xi|/\gamma$ and integrate $e^{iaz}/(\cosh z-\cos\theta)$ over a rectangle of height $2\pi i$. The poles at $i\theta,i(2\pi-\theta)$ give
+\[
+ (1-e^{-2\pi a})\int_{\R}\frac{e^{iax}\dd x}{\cosh x-\cos\theta}
+   =\frac{2\pi}{\sin\theta}(e^{-a\theta}-e^{-a(2\pi-\theta)})
+\]
+for $a>0$, with the transform at zero obtained by continuity. Now
+\[
+ 1-\sigma(\xi)^2
+ =\frac{\sinh(\pi\xi)\sinh(\pi\alpha\xi/\gamma)}
+         {\sinh^2(\pi\xi/\gamma)}.
+\]
+Using $\int_0^\infty\log(1-e^{-2sx})\dd x=-\pi^2/(12s)$ for $s>0$ gives the displayed coefficient as $(1+\gamma/\alpha-2\gamma)/12=(\alpha+\alpha^{-1}-2)/6$. Hence $a(1)=a_D$, proving \eqref{eq:generalL} and \eqref{eq:generalF}.
+
+\section{Changes of cutoff}\label{sec:cutoffs}
+In \eqref{eq:H} denote by $H^\circ_m(f,g_0)$ the function for the $2m$ alternating cutoffs $(f^2,g_0^2,\ldots,f^2,g_0^2)$, and by $H^-_m(f)$ the one for $m+1$ cutoffs all equal to $f^2$. For two admissible choices, put
+\[
+ \Delta H^\circ_m=H^\circ_m(f,g_0)-H^\circ_m(\tilde f,\tilde g_0),\qquad
+ \Delta H^-_m=H^-_m(f)-H^-_m(\tilde f).
+\]
+\begin{proposition}
+The finite parts in \eqref{eq:generalL}--\eqref{eq:generalF} satisfy
+\begin{align}
+ C_D(f,g_0)-C_D(\tilde f,\tilde g_0)
+ &=\sum_p\sum_{m\ge1}\frac1m
+     \int_{\R^{2m-1}}G_{p,m}^\circ\,\Delta H^\circ_m\dd y',\label{eq:cutL}\\
+ F_D(f)-F_D(\tilde f)
+ &=\sum_p\sum_{m\ge0}(-1)^m
+     \int_{\R^{m}}G^-_{p,m}\,\Delta H^-_m\dd y'.\label{eq:cutF}
+\end{align}
+Both formulas converge absolutely with exponentially decaying tails.
+\end{proposition}
+
+\begin{proof}
+On the small disk the differences of the two analytic limits obtained in the previous section have precisely these series with an additional factor $z^m$, by Lemma~\ref{lem:sum}. In fact $c_*$ and the term $\min_i y_i$ cancel in the difference. For each corner, $|H_w(y)|\le CN(1+\Delta)$ and $\Delta\le\sum_{j=1}^{N-1}|y_{j+1}-y_j|$. Bound the last cycle factor by $\|c_p\|_\infty$, and integrate the remaining edge factors using $\|c_p\|_1=|\beta_p|$ and at most one first absolute moment $\int_\R |v c_p(v)|\dd v<\infty$. This bounds the absolute integrals by a polynomial in $N$ times $|\beta_p|^{N-2}$, with a constant depending on the corner. The same bound holds for paths with no edge removed, including the singleton by direct evaluation. As $|\beta_p|<1$, these analytic series converge past $z=1$, giving the identities by uniqueness.
+\end{proof}
+
+For \eqref{eq:cutL} take $(f,g_0)=(e_0,e_0)$ and $(\tilde f,\tilde g_0)=(p_0,1)$. Write
+\[
+ b_o=\max_{j\ {\rm odd}}y_j,\qquad b_e=\max_{j\ {\rm even}}y_j,\qquad
+ \ell=\log\left(2\sum_{j=1}^{2m}e^{y_j}\right).
+\]
+By definition the hard cutoff gives $H_m^\circ(p_0,1)=-b_o$, while the smooth one gives $H_m^\circ(e_0,e_0)=-\ell-\gamma_{\rm E}$ by
+$\int_0^\infty(e^{-x}-\1_{\{x\le1\}})\dd x/x=-\gamma_{\rm E}$. The product $G_{p,m}^\circ$ is nonnegative. A cyclic shift followed by subtraction of the new first coordinate preserves this product and Lebesgue measure on the anchored variables. Indeed the corresponding linear map and its inverse have integer entries. This shift replaces $b_o-\ell$ by $b_e-\ell$. Hence under the integral $b_o$ can be replaced by $(b_o+b_e)/2$. Since
+\[
+ \ell\ge\log\left(2(e^{b_o}+e^{b_e})\right)
+      \ge\log4+\tfrac12(b_o+b_e)
+\]
+with strict inequality between the extremes almost everywhere, each integral in \eqref{eq:cutL} is strictly less than $-(\gamma_{\rm E}+\log4)c_p^{*2m}(0)$. Summing gives \eqref{eq:totalhard} with \eqref{eq:angle} and proves the last claim of Theorem~\ref{thm:main}.
+
+
+\section{Energy of a rounded sector}\label{sec:model}
+We write $\PS{\Phi}=\Phi''/\Phi'$ for the pre-Schwarzian of a locally univalent function.
+Fix $\gamma\in(0,2)$, $\alpha=2-\gamma$, $\nu=\gamma-1$. Let
+\[
+ \Omega_\gamma=\C\setminus\{s^\gamma:\Re s\ge1\},\qquad
+ \mathbb H=\{\Re z>0\}.
+\]
+The domain is Jordan on the sphere and has boundary $(1+iy)^\gamma$, $y\in\R$, together with infinity. Let $P\colon\Omega_\gamma\to\mathbb H$ be any conformal map taking infinity to infinity. Different choices differ by an affine transformation and hence have the same pre-Schwarzian.
+
+\begin{lemma}\label{lem:model}
+One has $\rad(\Omega_\gamma,0)=\RR_\gamma$, the conformal radius at zero, and
+\[
+ \lim_{M\to\infty}\left[
+ \frac1\pi\int_{\Omega_\gamma\cap B(0,M)}|\PS P|^2\dd A
+   -\frac{\nu^2}{\alpha}\log M\right]
+ =\nu^2\left(\log2+\frac{2}{\alpha\gamma}\log\frac{\alpha^2}{\RR_\gamma}\right).
+\]
+\end{lemma}
+\begin{proof}
+We first construct a normalized map $h\colon\D\to\Omega_\gamma$ taking $0$ to $0$ and $-1$ to infinity. Set $a=1/\gamma>1/2$ and $A=2/\mathrm B(a,a)$ with $\mathrm B$ the beta function. Define
+\[
+ Q(\zeta)=A\int_0^1 x^{a-1}(1+\zeta x)^{-2a}\dd x,\qquad |\zeta|<1.
+\]
+This function extends analytically across the unit circle except at $-1$. On the disk slit along the negative real axis set $J(\zeta)=\zeta^a Q(\zeta)$. Then
+\[
+ J'(\zeta)=A\zeta^{a-1}(1+\zeta)^{-2a},\qquad J(1)=1,
+\]
+where the second identity follows by the substitution $x\mapsto x/(1+x)$ and symmetry of the beta integral. At $\zeta=e^{i\theta}$, $-\pi<\theta<\pi$,
+\[
+ \frac{\dd}{\dd\theta} J(e^{i\theta})
+     =iA(2\cos(\theta/2))^{-2a}.
+\]
+Thus $J$ maps this arc monotonically onto the whole vertical line $\Re s=1$.
+
+We check that $Q$ has no zeros. Near $-1$ the differential equation
+$\zeta Q'+a Q=A(1+\zeta)^{-2a}$ gives
+\[
+ Q(\zeta)=\frac{A}{2a-1}(1+\zeta)^{1-2a}(1+o(1))
+\]
+uniformly in the closed disk. Indeed, differentiate $(-\zeta)^a Q(\zeta)$ and integrate the leading power, the next term giving a lower-order error even when its primitive is logarithmic. On the positively oriented unit circle with a small inward circular indentation about $-1$, the change in argument of $Q$ on the main arc tends to $\pi-2a\pi$ by the vertical-line description. On the indentation it tends to $(2a-1)\pi$ by the local estimate. There are no boundary zeros and the net change tends to zero. The argument principle proves the claim.
+
+Consequently $h(\zeta)=\zeta Q(\zeta)^\gamma$, normalized with $Q(0)^\gamma>0$, is holomorphic throughout the disk. Its boundary values are $J(e^{i\theta})^\gamma$ with the principal power, by continuity from $\theta=0$. It extends to a homeomorphism of the circle onto $\partial\Omega_\gamma$ in the sphere. For clarity, the number of preimages counted with multiplicity is locally constant off this boundary, by compactness and the argument principle. It is one in $\Omega_\gamma$ since $h$ has a simple zero at zero and no other zero. The point $1$ is not an interior value, since $h'(1)=\gamma A 2^{-2a}>0$ and real points just below $1$ already have a preimage near the boundary. Real points just above $1$ have no preimage for sufficiently small excess, by compactness and the local inverse at $1$. Thus the other complementary component has zero preimages. Openness excludes all boundary values in the disk. This proves conformality onto $\Omega_\gamma$. Finally
+\[
+ h'(0)=\left(\frac{A}{a}\right)^\gamma
+       =\left(\frac{2\gamma\,\Gamma(2/\gamma)}{\Gamma(1/\gamma)^2}\right)^\gamma,
+\]
+which proves the radius formula.
+
+Take $P(h(\zeta))=(1-\zeta)/(1+\zeta)$ and put
+\[
+ \lambda=2a-1=\frac{\alpha}{\gamma},\qquad
+ S(\zeta)=(1+\zeta)^\lambda Q(\zeta),\quad B=S(-1)=A/\lambda.
+\]
+Here $S(0)=A/a$ and $B=S(0)/\alpha$. Near $-1$ the same integrated differential equation gives $S=B+O(|1+\zeta|^\mu)$ and $S'=O(|1+\zeta|^{\mu-1})$ for any $0<\mu<\min(1,\lambda)$. Write $U=\log|S|$, $L=\log|1+\zeta|$. Since $h'=\gamma A Q^{\gamma-1}(1+\zeta)^{-2a}$,
+\[
+ \log|P'(h(\zeta))|=\mathrm{constant}-\nu(L+U).
+\]
+The Dirichlet energy of $U$ and its cross integral with $L$ are absolutely convergent.
+
+We compute these two integrals with the convention
+$\langle u,v\rangle=\pi^{-1}\int_\D\nabla u\cdot\nabla v\dd A$.
+For the cross integral, Green's identity on the disk with a small disk at $-1$ removed gives
+\begin{equation}\label{eq:cross}
+ \langle L,U\rangle=U(0)-U(-1)=\log\alpha.
+\end{equation}
+Indeed the outer normal derivative of $L$ on the circle is $1/2$, while the small indentation contributes $-U(-1)$ after normalization. The first term follows by harmonic averaging. Integration by parts in the other order gives $\langle L,U\rangle=\pi^{-1}\int_\T L\,\partial_n U\,|d\zeta|$, since the error on the indentation is $O(\epsilon^\mu|\log\epsilon|)$ for radius $\epsilon$.
+
+On $\zeta=e^{i\theta}$, write $J(\zeta)=1+iY(\theta)$, so that $Y$ increases from $-\infty$ to $+\infty$. Then
+\[
+ U=\lambda L+\tfrac12\log(1+Y^2),\qquad
+ \partial_n U=\frac{\dd}{\dd\theta}\arg S=-\tfrac12+\frac{Y'}{1+Y^2}.
+\]
+Consequently
+\begin{align*}
+ \langle U,U\rangle
+ &=\lambda\log\alpha+
+ \frac1{2\pi}\int_\R\frac{\log(1+y^2)}{1+y^2}\dd y
+ -\frac1{2\pi}\int_{-\pi}^{\pi}\log|J(e^{i\theta})|\dd\theta\\
+ &=\lambda\log\alpha+\log2-\log S(0).
+\end{align*}
+Here $\log|J|=U-\lambda L$ on the circle and the average of $L$ is zero. The elementary integral follows by $y=\tan\theta$.
+
+Since $|h(\zeta)|=B^\gamma|1+\zeta|^{-\alpha}(1+o(1))$ as $\zeta\to-1$, the cutoff $|h|<M$ amounts to omitting a disk at $-1$ of radius $\epsilon=(B^\gamma/M)^{1/\alpha}$ up to a relative $o(1)$ change. The corresponding change in energy is $o(1)$ by integration on the intervening annulus. The energy of $L$ outside this disk is $\log(1/\epsilon)+o(1)$, by polar integration about $-1$ and $\int_{-\pi/2}^{\pi/2}\log(2\cos\theta)\dd\theta=0$. By conformal invariance the finite part sought is therefore
+\[
+ \nu^2\big(-(\gamma/\alpha)\log B+(2+\lambda)\log\alpha+
+            \log2-\log S(0)\big).
+\]
+Using $B=S(0)/\alpha$, $S(0)^\gamma=\RR_\gamma$ and $\alpha+\gamma=2$ gives the formula.
+\end{proof}
+
+\section{The Fekete--Pommerenke constant and a finiteness criterion}
+\subsection{General Jordan domains}
+Here we allow weaker hypotheses and restore arbitrary capacity $c$. Let $D$ be a bounded Jordan domain with exterior conformal map $g$ from $\D^*=\{|z|>1\}$, normalized by $g(z)=cz+O(1)$ at infinity, $c>0$. Write $D^*$ for the exterior and $c=\capd(\overline D)$. We use the energy normalization of \cite[(1.12)]{JV},
+\[
+ \EE(V,W)=\frac1\pi\int_\C \nabla V\cdot\nabla W\dd A,
+ \qquad \EE(V)=\EE(V,V).
+\]
+On a smooth Jordan curve, $I^F$ is the energy of $\log |(g^{-1})'|$ on the outside together with its harmonic extension from the boundary to the inside, using that curve's exterior map. Adding a constant to the function has no effect. The energy is invariant under similarities.
+
+At finitely many distinct points $z_p\in\T$ assume, for $s\to0$ with $\Re s>0$,
+\begin{equation}\label{eq:ass}
+ \begin{split}
+ g(z_p e^s)&=w_p+A_p s^{\gamma_p}(1+o(1)),\\
+ z_p e^s g'(z_p e^s)&=\gamma_p A_p s^{\gamma_p-1}(1+o(1)),
+ \end{split}
+ \qquad 0<\gamma_p<2,\quad A_p\ne0.
+\end{equation}
+The powers use the principal branch. These are unrestricted limits in the indicated half-plane. In the analytic corner case $\pi\gamma_p$ is the exterior angle. Define
+\[
+ q_p=\gamma_p^{-1}-1,\qquad
+ \RR_\gamma=
+ \left(\frac{2\gamma\,\Gamma(2/\gamma)}{\Gamma(1/\gamma)^2}\right)^\gamma.
+\]
+For $w=g(z)\in D^*$ put
+\begin{equation}\label{eq:fp:H}
+ H(w)=\log\frac{c}{|g'(z)|}
+     -\sum_p q_p\log\frac{|w-w_p|}{c|z|}.
+\end{equation}
+Then $H(\infty)=0$ and $H$ has finite limits at the marked points. Let
+\[
+ \E_D(H)=\inf\{\EE(V):V\in W^{1,2}_{\rm loc}(\C),\
+                    V=H\ \text{a.e.\ on }D^*\}
+\]
+with the value $+\infty$ allowed. Write $D_t$ for the interior of $g(e^t\T)$, $t>0$, and $c_t=ce^t$. The curve $\eta_r$ of \cite[Theorem 1.6]{JV} is a dilation of $\partial D_t$ for $t=\log r$.
+
+\begin{theorem}\label{thm:fp}
+Under \eqref{eq:ass} there is a limit in $\R\cup\{+\infty\}$,
+\begin{align}
+ &\lim_{t\downarrow0}\left[
+ \tfrac12 I^F(\partial D_t)
+ -\sum_p\frac{(\gamma_p-1)^2}{\gamma_p}\log(1/t)\right]\notag\\
+ &=\tfrac12\E_D(H)
+ +\sum_p\left[2q_p\log\gamma_p+(\gamma_p^{-2}-1)\log\frac{|A_p|}{c}
+                   -q_p^2\log\RR_{\gamma_p}\right]
+ +\sum_{p\ne j}q_pq_j\log\frac{|w_p-w_j|}{c}.
+ \label{eq:const}
+\end{align}
+The last sum is over ordered pairs. The right-hand side is $F_D$ in \eqref{eq:FP} under its original assumptions. For the domains of \cite[Theorem 1.3]{JV} this limit is finite, proving the Fekete--Pommerenke assertion of their Conjecture 1.8. Indeed $\log(1/t)-\log(1/(r-1))\to0$ as $r\downarrow1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:qc}
+If $\partial D$ is a quasicircle, finiteness in \eqref{eq:const} is equivalent to finite Dirichlet energy of $H$ on the exterior. If in addition the two relative errors in \eqref{eq:ass} are $O(|s|^\epsilon)$ for some $\epsilon>0$, this is equivalent to
+\[
+ \int_{\D^*}\left|\frac{g''(z)}{g'(z)}
+   -\sum_p(\gamma_p-1)\frac{z_p}{z(z-z_p)}\right|^2\dd A(z)<\infty .
+\]
+\end{corollary}
+
+\subsection{Green potentials}
+Write $G_t(w,a)$ for the positive Green function of $D_t$ with pole at $a$, normalized by
+\[
+ G_t(w,a)=-\log|w-a|+\log\rad(D_t,a)+o(1)
+ \quad(w\to a).
+\]
+Here $\rad$ denotes conformal radius. Let $G_t^*(w,\infty)=\log|g^{-1}(w)|-t$ denote the exterior Green function on $D_t^*$. Extend each Green function by zero outside its domain. Write $\omega_t^a$ for harmonic measure on $\partial D_t$ from $a$, using the exterior for $a=\infty$.
+
+For each $p$ let
+\[
+ L_{p,t}(w)=\log\frac{|w-w_p|}{c_t}+G_t(w,w_p)-G_t^*(w,\infty).
+\]
+This is continuous on the sphere and harmonic on both sides, with the removable singularity at $w_p$ filled in. It vanishes at infinity. On $D_t^*$ it equals the logarithm in the sum of \eqref{eq:fp:H}, independently of $t$. Since $\partial D_t$ is analytic, Green's formula yields, as distributions on the plane,
+\[
+ \Delta_{\rm E} L_{p,t}=2\pi(\omega_t^{w_p}-\omega_t^\infty),\qquad
+ \Delta_{\rm E}=\partial_x^2+\partial_y^2.
+\]
+Indeed the interior Green function contributes $2\pi(\omega_t^{w_p}-\delta_{w_p})$ and the exterior one contributes $2\pi\omega_t^\infty$ before subtraction. Thus for any continuous $V$ harmonic on the two sides, regular at infinity and smooth up to the boundary on each side,
+\begin{equation}\label{eq:pair}
+ \EE(V,L_{p,t})=2\big(V(\infty)-V(w_p)\big).
+\end{equation}
+The same boundary data determine both harmonic averages. The boundary term at infinity vanishes since $\nabla L_{p,t}=O(|w|^{-2})$.
+
+Let $H_t$ agree with $H$ on $D_t^*$ and extend harmonically across $\partial D_t$ into $D_t$ from the continuous trace there. The full harmonic field giving $I^F(\partial D_t)$, normalized to vanish at infinity, is $H_t+\sum_p q_p L_{p,t}$. In fact the exterior map of $D_t$ is $g(e^t z)$, whose logarithmic derivative in absolute value differs from that of $g$ at $e^t z$ by $t$. Expanding the energy and using \eqref{eq:pair} twice gives the identity
+\begin{align}
+ \tfrac12 I^F(\partial D_t)
+ &=\tfrac12\EE(H_t)-2\sum_p q_p H_t(w_p)
+   +\sum_p q_p^2\log\frac{c_t}{\rad(D_t,w_p)}\notag\\
+ &\qquad+\sum_{p\ne j}q_p q_j
+    \left(\log\frac{c_t}{|w_p-w_j|}-G_t(w_p,w_j)\right).
+ \label{eq:exact}
+\end{align}
+
+\begin{lemma}\label{lem:energy}
+One has $\EE(H_t)\uparrow\E_D(H)$ as $t\downarrow0$.
+\end{lemma}
+\begin{proof}
+The Dirichlet principle says that $H_t$ minimizes energy among functions fixed to $H$ on $D_t^*$. These constraints increase to the full exterior constraint. Thus the energies increase with upper bound $\E_D(H)$. If they have a finite limit, take a weakly convergent subsequence of the gradients in $L^2(\C)$. By Poincar\'e's inequality on large disks, normalizing on a fixed open ball in the common exterior for $t\le1$, we obtain after extraction a weak limit in $W^{1,2}_{\rm loc}$. It agrees with $H$ on $D^*=\bigcup_{t>0}D_t^*$. Lower semicontinuity proves the reverse bound. This proof makes no use of the area or trace properties of $\partial D$.
+\end{proof}
+
+\subsection{The scaled domain at a corner}
+\begin{lemma}\label{lem:rad}
+For $0<\gamma<2$ let
+\[
+ \Omega_\gamma=\C\setminus\{s^\gamma:\Re s\ge1\}.
+\]
+One has $\rad(\Omega_\gamma,0)=\RR_\gamma$ and, under \eqref{eq:ass},
+\begin{equation}\label{eq:rad}
+ \rad(D_t,w_p)=|A_p|\,t^{\gamma_p}\,\RR_{\gamma_p}(1+o(1)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First let $\gamma=\gamma_p$. The complement of $(D_t-w_p)/(A_p t^\gamma)$ consists of
+\[
+ \frac{g(z)-w_p}{A_p t^\gamma},\qquad |z|\ge e^t .
+\]
+If a sequence of such values is bounded for $t\downarrow0$, then $z\to z_p$ by the homeomorphic extension of $g$. Writing $z=z_p e^s$, \eqref{eq:ass} gives $s=O(t)$ and $\Re s\ge t$. Every limit point belongs to $\{v^\gamma:\Re v\ge1\}$. Conversely every point of this set is the limit of complement points obtained by setting $s=tv$. Hence the kernel at zero along every sequence is exactly $\Omega_\gamma$. It is a Jordan domain on the sphere, with boundary $(1+iy)^\gamma$, $y\in\R$, together with infinity. Carath\'eodory's kernel theorem gives \eqref{eq:rad} by Lemma~\ref{lem:model}.
+\end{proof}
+
+\subsection{Harmonic measure concentration}
+\begin{lemma}\label{lem:hm}
+As $t\downarrow0$ one has $H_t(w_p)\to H(w_p)$ and $G_t(w_p,w_j)\to0$ for $p\ne j$, taking exterior limits in the definition of $H(w_p)$.
+\end{lemma}
+\begin{proof}
+We first prove a quantitative concentration bound. If $f_t(\zeta)=w_p+\sum_{k\ge1}a_k\zeta^k$ maps $\D$ conformally onto $D_t$, then $|a_1|=\rad(D_t,w_p)=:d_t$ and
+\[
+ \int_{\partial D_t}|w-w_p|^2\dd\omega_t^{w_p}(w)=\sum_{k\ge1}|a_k|^2,\qquad
+ \sum_{k\ge1}k|a_k|^2=|D_t|/\pi\le C
+\]
+for $0<t\le1$, by Parseval and the area formula.
+ Koebe's growth theorem on $|\zeta|=1-1/M$, $M\ge2$, and Parseval there give
+\[
+ \sum_{k\ge1}|a_k|^2\le C(d_t^2M^4+M^{-1})=O(d_t^{2/5})
+\]
+by taking $M$ comparable to $d_t^{-2/5}$. In particular $\omega_t^{w_p}$ converges weakly to $\delta_{w_p}$ with at most $O(t^{2\gamma_p/5})$ mass outside each fixed neighborhood by \eqref{eq:rad}.
+
+On $\partial D_t$, $H=O(1+|\log t|)$ uniformly. Indeed for $b\in D$ the univalent disk map $\zeta\mapsto (g(1/\zeta)-b)^{-1}$, extended at zero, satisfies the Koebe derivative bounds at $|\zeta|=e^{-t}$. There $|g(1/\zeta)-b|$ stays bounded above and away from zero. Thus $|g'|$ is bounded above and below by fixed powers of $t$ times constants. Also $|g(z)-w_j|\ge C_j t^{\gamma_j}$ on $|z|=e^t$, by \eqref{eq:ass} near $z_j$ and compactness elsewhere. It follows that the harmonic average of $H$ from $w_p$ tends to $H(w_p)$, using the exterior limit at $w_p$ on a small fixed neighborhood and the quantitative mass bound off it.
+
+Finally, for $p\ne j$,
+\[
+ G_t(w_p,w_j)=\int_{\partial D_t}\log|w-w_j|\dd\omega_t^{w_p}(w)
+                     -\log|w_p-w_j|
+\]
+by harmonic extension of the logarithm. The kernel is upper semicontinuous and bounded above on the fixed compact set $\overline D_1$. The limsup is therefore at most zero, and the Green functions are nonnegative.
+\end{proof}
+
+\subsection{Conclusion and regularity}
+In \eqref{eq:exact} apply Lemmas~\ref{lem:energy}--\ref{lem:hm}. Since $\gamma_p q_p^2=(\gamma_p-1)^2/\gamma_p$, subtracting the specified logarithm gives
+\[
+ \tfrac12\E_D(H)-2\sum_p q_p H(w_p)
+ +\sum_p q_p^2\log\frac{c}{|A_p|\RR_{\gamma_p}}
+ +\sum_{p\ne j} q_p q_j\log\frac{c}{|w_p-w_j|}.
+\]
+By \eqref{eq:ass} and \eqref{eq:fp:H},
+\[
+ H(w_p)=-\log\gamma_p-(1+q_p)\log\frac{|A_p|}{c}
+              -\sum_{j\ne p}q_j\log\frac{|w_p-w_j|}{c}.
+\]
+Substitution and $2q_p+q_p^2=\gamma_p^{-2}-1$ give \eqref{eq:const}. In particular only the ordinary Dirichlet minimum can cause divergence.
+
+To prove Corollary~\ref{cor:qc}, a finite-energy extension certainly implies finite exterior energy. Conversely for a quasicircle one can reflect in a quasiconformal coordinate. More explicitly, pull back by a quasiconformal sphere map fixing infinity which sends the circle to $\partial D$ and the disk to $D$. The pulled-back exterior function has finite energy by the distortion inequality. It belongs to $W^{1,2}$ on each bounded exterior collar $1<|z|<R$, by Poincar\'e's inequality with average fixed on an interior subannulus (first apply it on $1+\epsilon<|z|<R$ with uniform constants). Extend by circle reflection, which has matching Sobolev traces and preserves Dirichlet energy on each side, and transport back by the inverse quasiconformal map. This gives a finite-energy admissible extension.
+
+Under the power error assumption each harmonic function
+\[
+ z\longmapsto
+ \log\frac{|g(z)-w_p|}{c|z|}
+   -\gamma_p\log|1-z_p/z|
+\]
+has finite Dirichlet energy on $\D^*$. Near $z_p$ its gradient is $O(|z-z_p|^{-1+\epsilon}+1)$ by the two estimates in \eqref{eq:ass}. Elsewhere near the circle this follows from the area formula for $g$, since the denominator $|g-w_p|$ stays away from zero. At infinity the function is regular.
+ Consequently the exterior energy of $H$ is finite precisely when the following harmonic function has finite energy on $\D^*$,
+\[
+ \log|g'(z)|-\sum_p(\gamma_p-1)\log|1-z_p/z|.
+\]
+Taking its complex gradient gives the stated test.
+
+Finally for a piecewise analytic boundary with nondegenerate corners, $\partial D$ is a quasicircle, for instance by the bounded turning criterion applied on the arcs and at each junction. Lehman's expansion at an analytic corner \cite[Theorem 1 and the final differentiation remark]{Lehman} gives \eqref{eq:ass} with a power error, and
+\[
+ \frac{\dd}{\dd s}\log \big(z_p e^s g'(z_p e^s)\big)
+   =\frac{\gamma_p-1}{s}+O(|s|^{-1+\epsilon})
+\]
+for some $\epsilon\in(0,1)$, reducing $\epsilon$ if needed to absorb logarithms. The test in Corollary~\ref{cor:qc} is thus finite near all marked prevertices, and away from them by reflection through the analytic arcs. This finishes Theorem~\ref{thm:fp}.
+
+
+\section{Comparing exterior equipotentials and physical disks}
+\subsection{The Loewner energy}
+We return to the analytic corner setting. Let $D$ be a bounded Jordan domain with piecewise analytic boundary, with the hypotheses of \cite[Theorem 1.3]{JV}. Assume $0\in D$. Denote the interior and exterior conformal maps by $f\colon\D\to D$ and $g\colon\D^*\to D^*$, with $f(0)=0$, $f'(0)>0$ and $g(z)=cz+O(1)$ at infinity, $c>0$. Write
+\[
+ F=f^{-1},\qquad G=g^{-1},\qquad \PS{\Phi}=\Phi''/\Phi'.
+\]
+The points $w_p=g(z_p)$, $z_p\in\T$, are the corners. Their interior and exterior angles are $\pi\alpha_p$ and $\pi\gamma_p$, with
+\[
+ 0<\alpha_p<2,\qquad \gamma_p=2-\alpha_p,\qquad \nu_p=\gamma_p-1.
+\]
+At each prevertex define $A_p\ne0$ by
+\begin{equation}\label{eq:corner}
+ g(z_pe^s)=w_p+A_p s^{\gamma_p}(1+O(|s|^\eta))
+\end{equation}
+for some $\eta\in(0,1)$, with the principal power initially on $\Re s>0$. We use the expansion and its first two differentiated forms on slightly enlarged sectors $|\arg s|<\pi/2+\kappa_0$. These follow from Lehman's expansion \cite[Theorem 1 and the final differentiation remark]{Lehman} by decreasing $\eta$ to absorb logarithms. The analogous expansion holds for $f$ with exponent $\alpha_p$.
+
+For $U_\epsilon=\bigcup_p B(w_p,c\epsilon)$ define the physical finite part
+\begin{align}
+ \Iraw(D)&=4\log\frac{f'(0)}c+
+ \lim_{\epsilon\downarrow0}\left[
+ \frac1\pi\int_{D\setminus U_\epsilon}|\PS F|^2\dd A
+ +\frac1\pi\int_{D^*\setminus U_\epsilon}|\PS G|^2\dd A
+ -\sum_p \frac{2\nu_p^2}{\alpha_p\gamma_p}\log(1/\epsilon)
+ \right]. \label{eq:raw}
+\end{align}
+Indeed, near $w_p$, $\PS F(w)=(1/\alpha_p-1)/(w-w_p)+O(|w-w_p|^{-1+\eta'})$ for some $\eta'>0$, with the analogous expansion using $\gamma_p$ for $\PS G$. This follows by inversion of the corner expansions. The angular apertures at distance $r$ are $\pi\alpha_p+O(r)$ and $\pi\gamma_p+O(r)$ by analyticity of the sides. Thus the individual logarithmic coefficients are $\nu_p^2/\alpha_p$ and $\nu_p^2/\gamma_p$, so the limit exists. The radius normalization makes \eqref{eq:raw} invariant under changes of length scale.
+
+Write $D_t$ for the interior of $g(e^t\T)$, $t>0$. Write $f_t$ for its interior map with the same normalization, and $F_t=f_t^{-1}$. The equipotential $\eta_{e^t}$ in \cite[Theorem 1.4]{JV} is a dilation of $\partial D_t$. The smooth Loewner energy formula \cite[(1.7)]{JV} and conformal invariance of Dirichlet energy give
+\begin{equation}\label{eq:smooth}
+ I^L(\eta_{e^t})=\frac1\pi\int_{D_t}|\PS{F_t}|^2\dd A+
+ \frac1\pi\int_{D_t^*}|\PS G|^2\dd A+4\log\frac{f_t'(0)}{ce^t}.
+\end{equation}
+In fact the inverse exterior map is $e^{-t}G$, and for a conformal map $\Phi$ one has $|\nabla\log|\Phi'||=|\PS\Phi|$.
+
+\begin{theorem}\label{thm:L}
+Let
+\[
+ \RR_\gamma=\left(\frac{2\gamma\,\Gamma(2/\gamma)}{\Gamma(1/\gamma)^2}\right)^\gamma .
+\]
+Then
+\begin{align}
+ &\lim_{t\downarrow0}\left[I^L(\eta_{e^t})-
+       2\sum_p\frac{\nu_p^2}{\alpha_p}\log(1/t)\right]\notag\\
+ &\qquad=\Iraw(D)+
+     \sum_p\frac{2\nu_p^2}{\alpha_p\gamma_p}
+       \log\frac{c\,\alpha_p^2}{|A_p|\,\RR_{\gamma_p}}.
+ \label{eq:lo:main}
+\end{align}
+\end{theorem}
+The same result holds with $\log(1/(e^t-1))$ in place of $\log(1/t)$. This identifies the constant for exterior equipotentials in the setting of Johansson and Viklund. The left side of \eqref{eq:lo:main} equals $12 C_D^{\rm ext}$ by Theorem~\ref{thm:main}.
+
+\subsection{Uniform conformal normalization}
+We record the compactness and boundary estimates needed for the interior integral. The curve $\partial D$ is a quasicircle by the bounded turning criterion, using analyticity and the nondegenerate angles. The exterior map $g$ admits a quasiconformal extension $g_{\rm qc}$ to the sphere. We arrange $g_{\rm qc}(0)=0$ by a modification supported on a compact subset of $D$ in the image. For instance move $g_{\rm qc}(0)$ along a smooth interior arc to $0$ by finitely many diffeomorphisms supported in interior disks.
+
+For all small $t$, $F_t$ has a quasiconformal extension $\widehat F_t$ of uniformly bounded dilatation mapping the plane onto itself. Indeed $g_{\rm qc}(e^t\,\cdot)$ transports circle reflection to reflection in $\partial D_t$, interchanging zero and infinity. Compose this reflection with $F_t$ and then circle reflection to define the extension outside $D_t$. The two definitions join across the analytic curve and infinity is fixed.
+
+We use the standard compactness and quasisymmetry theorems for plane quasiconformal maps \cite{AIM}. In particular for some $K\ge1$, $C\ge1$ independent of $t$ and distinct finite points,
+\begin{equation}\label{eq:qs}
+ \frac{|\widehat F_t(x)-\widehat F_t(y)|}{|\widehat F_t(x)-\widehat F_t(z)|}
+ \le C\max\{u^{1/K},u^K\},\qquad u=\frac{|x-y|}{|x-z|}.
+\end{equation}
+The extensions are uniformly H\"older on bounded sets with exponent $1/K$, by $F_t(0)=0$ and $|\widehat F_t|=1$ on $\partial D_t$, whose diameters and distances from zero are bounded above and below. Plane quasiconformal maps of bounded dilatation normalized at $0,1,\infty$ are compact in the topology of uniform convergence on the sphere, with homeomorphic limits.
+
+\begin{lemma}\label{lem:compact}
+Away from any fixed disks about the corners, the interior integrals of $|\PS{F_t}|^2$ converge to those of $|\PS F|^2$ over the limiting domain with the same exclusions. At a single corner, suppressing its index, put $w=w_p$, $A=A_p$ and $d=t^\gamma$. For every fixed $M>0$,
+\[
+ \lim_{t\downarrow0}\int_{D_t\cap B(w,|A|d M)}|\PS{F_t}|^2\dd A_{\rm area}
+   =\int_{\Omega_\gamma\cap B(0,M)}|\PS P|^2\dd A_{\rm area}.
+\]
+\end{lemma}
+\begin{proof}
+We use $\dd A_{\rm area}$ for area when $A$ denotes a corner coefficient. The first assertion follows from kernel convergence and reflection on smooth subarcs. In detail, $f_t\to f$ by the kernel theorem, so $F_t\to F$ on compact subsets of $D$. Near a smooth boundary point the charts $\xi\mapsto g(e^{t+i\xi})$ converge analytically to a univalent chart, and the target boundary is the unit circle. Reflection gives convergence with derivatives across compact subarcs since the denominators in the reflected maps stay away from zero by uniform H\"older continuity. The limiting maps have nonvanishing derivative on these arcs. The integral follows by dominated convergence.
+
+For the second assertion the rescaled domains $\Omega_t=(D_t-w)/(A d)$ converge to $\Omega_\gamma$. Indeed bounded complement points come from $z=z_p e^s$ with $\Re s\ge t$ and $s=O(t)$ by \eqref{eq:corner} and continuity of $g^{-1}$ up to the boundary. Their limit points are powers of points in $\{\Re z\ge1\}$. Conversely every such power is approximated by taking $s=tz$. On compact pieces of the limiting boundary there are analytic charts
+\[
+ \xi\mapsto \frac{g(z_p e^{t(1+i\xi)})-w}{A d}
+         \longrightarrow (1+i\xi)^\gamma,
+\]
+converging locally with derivatives near each real $\xi$. This also gives convergence of the indicators off the limiting boundary, since compact subsets of the open complement are covered by the exterior maps by local inversion.
+
+Consider the normalized quasiconformal maps
+\[
+ T_t(u)=\frac{\widehat F_t(w+A d u)-F_t(w)}{\lambda_t},
+ \qquad \lambda_t=\widehat F_t(w+A d)-F_t(w).
+\]
+They fix $0,1,\infty$, and $\lambda_t\to0$. Along any sequence take a uniformly convergent subsequence. The image boundaries are circles of radii $1/|\lambda_t|\to\infty$ passing at bounded distance from zero, since $\partial\Omega_t$ contains points tending to $1$. They converge along a further subsequence to a line locally. The homeomorphic limit maps $\partial\Omega_\gamma$ onto this line together with infinity, by the above boundary convergence and uniform convergence of the inverse homeomorphisms. It maps $\Omega_\gamma$ conformally onto a half-plane and fixes infinity. Its pre-Schwarzian is therefore $\PS P$, since postcomposition with an affine map has no effect.
+
+The convergence on compact pieces up to the boundary holds with derivatives on the interior side. Indeed in the analytic charts above we can reflect across the image circles, with uniformly bounded values on fixed smaller charts. To see the bound, the reflection in the circle of center $b_t=-F_t(w)/\lambda_t$ and radius $R_t=1/|\lambda_t|$ is $v\mapsto b_t+R_t^2/(\bar v-\bar b_t)$. Equivalently this is $(b_t\bar v+R_t^2-|b_t|^2)/(\bar v-\bar b_t)$. On bounded sets it stays bounded and converges along the subsequence to reflection in the limiting line, since $||b_t|-R_t|=O(1)$. Normality and analytic continuation now give derivative convergence. The limiting derivative has no zeros there by conformality and reflection. The integrals thus converge by domination on compact sets after rescaling. Every sequence gives the same limit.
+\end{proof}
+
+\subsection{The annuli between the two scales}
+Retain the notation of Lemma~\ref{lem:compact}. The next estimate controls the accumulation of errors across a growing number of annuli.
+\begin{lemma}\label{lem:middle}
+There are $\sigma>0$ and $\delta_0>0$ such that for $r>0$ and
+$\delta=r+t r^{-1/\gamma}<\delta_0$,
+\begin{equation}\label{eq:annPS}
+ (x-w)\PS{F_t}(x)=1/\alpha-1+O(\delta^\sigma)
+ \quad(x\in\overline D_t,\ |x-w|=|A|r).
+\end{equation}
+The angular measure of this portion of the circle is $\pi\alpha+O(\delta^\sigma)$. All bounds are uniform in $t,r$.
+\end{lemma}
+\begin{proof}
+The ideal interior sector in the coordinate $(x-w)/(Ar)$ is parametrized by $-\zeta^\alpha$, $\Re\zeta>0$. Fix a sufficiently small $\kappa>0$ and put $B=\delta^{-\kappa}$. We use the half-annulus $B^{-1}\le|\zeta|\le B$, $|\arg\zeta|\le\pi/2$, enlarging its angle and radii slightly for reflection estimates. In this proof $\kappa$ can be decreased independently of $t,r$. In particular take
+$\alpha\kappa<\min(1,\gamma)/2$ and $\alpha K\kappa<\eta/4$, where $K$ is the uniform dilatation bound. Then $t^\gamma B^\alpha/r\le\delta^{\gamma-\alpha\kappa}$, which tends to zero.
+
+\smallskip\noindent
+\emph{The boundary charts.}
+For the estimates in this proof decrease $\eta$ once, taking it strictly below both the exponent in \eqref{eq:corner} and that exponent divided by $\gamma$. This allows the error at parameter size $R^{1/\gamma}$ to be written as $O(R^\eta)$.
+For $s=|\zeta|\in[(2B)^{-1},2B]$ set $R=rs^\alpha$. Thus $R\ll1$ and $tR^{-1/\gamma}\ll1$. On the scale $R$ the two boundary charts are
+\begin{equation}\label{eq:charts}
+ b_\pm(\xi)=\frac{g(z_p e^{t\pm i R^{1/\gamma}\xi})-w}{A R}
+         =(\pm i\xi)^\gamma + O(R^\eta+tR^{-1/\gamma}).
+\end{equation}
+This holds with derivatives in a fixed complex neighborhood of $\xi=1$ by \eqref{eq:corner}. More generally it holds near each compact interval of positive real $\xi$. These charts are locally univalent with uniform inverse bounds. They exhaust the boundary on, say, $1/2\le |x-w|/(|A|R)\le2$ by \eqref{eq:corner}, which forces the angular parameter divided by $R^{1/\gamma}$ to lie in a fixed compact subset of $\R\setminus\{0\}$. In particular the side radii vary strictly with $\xi$ and the two arcs meet the unit circle in the scaled coordinate at angular distance $O(R^\eta+tR^{-1/\gamma})$ from their ideal positions. The interior is the side containing $-1$ in this coordinate, since any bounded limit of rescaled points of the closed exterior belongs to $\{z^\gamma:\Re z\ge0\}$ by the same argument as in Lemma~\ref{lem:compact}. At $s=1$ this proves the angular assertion.
+
+Choose $\kappa$ small enough that throughout this range the errors in \eqref{eq:charts} are $O(\delta^{\eta/2})$. Indeed the two terms are bounded by $C\delta^{\eta(1-\alpha\kappa)}$ and $C\delta^{1-\alpha\kappa/\gamma}$. Put
+\[
+ W(\zeta)=w-A r\zeta^\alpha,\qquad x_0=W(1),\qquad
+ e_t=F_t(g(z_p e^t)),\qquad
+ V_t=\frac{1-\bar e_t F_t}{1+\bar e_t F_t}.
+\]
+Then $V_t$ maps $D_t$ onto the right half-plane and has zero at $g(z_p e^t)$. Put $N=\Re V_t(x_0)>0$, and
+\[
+ U(\zeta)=V_t(W(\zeta))/N,\qquad u=\Re U .
+\]
+The composition is initially taken where $W(\zeta)\in D_t$. It continues analytically through the two sides by Schwarz reflection in the charts \eqref{eq:charts}, since $V_t$ has purely imaginary boundary values there.
+ Hence it is defined for $B^{-1}\le|\zeta|\le B$ and $|\arg\zeta|\le\pi/2+\kappa_1$ with a fixed $\kappa_1>0$ small enough that $\alpha(\pi/2+\kappa_1)<\pi$. To see the uniform width, at radius $s$ the two ideal endpoints are $W(\pm is)$. In the scaled coordinate $(x-w)/(AR)$ they equal $(\mp i)^\gamma$. The analytic chart images contain fixed disks about these points by the inverse bounds. We can choose disjoint side collars, with analytic reflections taking the outer half of each collar into the physical interior at comparable radius. The local extensions agree where they overlap by uniqueness. Away from the collars the indicated sector up to the ideal sides lies in the physical interior. Throughout this region the denominator in $V_t$ stays bounded away from zero on the interior side by uniform H\"older continuity and $rB^\alpha\to0$.
+
+\smallskip\noindent
+\emph{Size estimates.}
+In the following, comparability constants do not depend on the scales. We have
+\[
+ N\asymp 1-|F_t(x_0)|\asymp
+       |\widehat F_t(x_0)-\widehat F_t(g(z_p e^t))|.
+\]
+For the last comparison use \eqref{eq:qs} at $x_0$ with a boundary point whose image is closest to $F_t(x_0)$. Indeed $\operatorname{dist}(x_0,\partial D_t)\asymp r$ by the chart geometry and $|x_0-g(z_p e^t)|\asymp r$. Since $t^\gamma=o(r B^{-\alpha})$ as $\delta\to0$, the point $g(z_p e^t)$ is within $o(r B^{-\alpha})$ of $w$. Applying \eqref{eq:qs} centered at this boundary point gives
+\begin{equation}\label{eq:U}
+ |U(\zeta)|\le C\max\{s^{\alpha/K},s^{\alpha K}\},\qquad s=|\zeta|.
+\end{equation}
+The same bound holds after reflection, which preserves the magnitude of the target value and changes the radius by bounded factors. Also $N=O(r^{1/K})$.
+
+Cauchy estimates in disks of radius comparable to $s$, using the slightly larger annulus, give $|\nabla u|\le CB^{\alpha K}/s$ up to both ideal sides. At radius $s$ the true sides in the $\zeta$ coordinate differ in angle by $O(\delta^{\eta/2})$ from those rays. Since $u=0$ at the true sides and $u>0$ on the physical interior,
+\begin{equation}\label{eq:Uerr}
+ |u(\pm i s)|\le C\delta^{\eta/4},\qquad
+ u(\zeta)\ge-C\delta^{\eta/4}\quad (|\arg\zeta|\le\pi/2)
+\end{equation}
+after decreasing $\kappa$ so that $\alpha K\kappa<\eta/4$. This uses only values in the annulus. On the inner circle \eqref{eq:U} also gives $|u|\le CB^{-\alpha/K}$.
+
+\smallskip\noindent
+\emph{A positive harmonic comparison.}
+Let $v$ be harmonic on the right half-disk $|\zeta|<B$, with value zero on the diameter and values $\max(u,0)$ on the outer semicircle. In polar coordinates, with $\vartheta=\arg\zeta+\pi/2$,
+\[
+ v(\zeta)=\sum_{j\ge1}a_j(s/B)^j\sin(j\vartheta),\qquad
+             |a_j|\le j a_1,\qquad a_1\ge0.
+\]
+Indeed these are the sine coefficients of nonnegative data, and $|\sin(j\vartheta)|\le j\sin\vartheta$. With $D_1=a_1/B$ this gives
+\[
+ v(\zeta)=D_1\Re\zeta+O(D_1/B)\quad(s\le3),\qquad
+ \sup_{s=1/B}|v|\le CD_1/B .
+\]
+The maximum principle on the half-annulus and \eqref{eq:Uerr} give
+\[
+ |u-v|\le C(\delta^{\eta/4}+B^{-\alpha/K}+D_1/B).
+\]
+The possible jumps of the comparison data at the two outer endpoints are harmless, since they have harmonic measure zero.
+
+At $\zeta=1$ we have $u(1)=1$. Thus $D_1=1+O(\delta^{\sigma_0})$ and
+\[
+ u(\zeta)=\Re\zeta+O(\delta^{\sigma_0})
+ \quad(1/2\le|\zeta|\le2,\ |\arg\zeta|\le\pi/2)
+\]
+for some $\sigma_0>0$, since $B=\delta^{-\kappa}$. Interior harmonic estimates imply $U'=1+O(\delta^{\sigma_0})$ on compact subsets of this open half-annulus.
+
+The same derivative estimate with a possibly smaller positive power holds up to and slightly beyond the two rays, on $|\zeta|=1$. Indeed \eqref{eq:U} gives a fixed bound on $U'-1$ in a fixed larger neighborhood of either endpoint by Cauchy's estimates. Choose a small fixed $\epsilon>0$ so that the disks centered at $\epsilon\pm i$ of radii $4\epsilon$ lie in the reflected region of bounded derivative. The estimates on disks of radii $\epsilon/2$ are $O(\delta^{\sigma_0})$. Three circles at radius $2\epsilon$ gives a positive power on neighborhoods of both endpoints. Shrinking the neighborhoods and applying Cauchy's estimate gives $U''=O(\delta^{\sigma_1})$ there as well as on the intervening compact arc, with $0<\sigma_1\le\sigma_0$.
+
+\smallskip\noindent
+\emph{Returning to the physical coordinate.}
+Since $F_t(W)=e_t(1-NU)/(1+NU)$, the pre-Schwarzian of $F_t\circ W$ is
+\[
+ \frac{U''}{U'}-\frac{2NU'}{1+NU}=O(\delta^{\sigma_1}+r^{1/K}).
+\]
+On the other hand this pre-Schwarzian equals $\PS{F_t}(W)W'+(\alpha-1)/\zeta$, with $\zeta W'=\alpha(W-w)$. The physical arc is covered by the estimates at $|\zeta|=1$, including the $O(\delta^{\eta/2})$ angular errors. This proves \eqref{eq:annPS} after decreasing the exponent.
+\end{proof}
+
+\subsection{Adding the contributions}
+Denote by $E_i^{\rm fp}$ and $E_e^{\rm fp}$ the individual finite parts of the two integrals in \eqref{eq:raw}, with the logarithmic coefficients specified there and the factor $1/\pi$ included.
+
+First, the exterior contribution satisfies
+\begin{equation}\label{eq:lo:ext}
+ \frac1\pi\int_{D_t^*}|\PS G|^2\dd A
+ = E_e^{\rm fp}
+ +\sum_p\nu_p^2\left[\log(1/t)+\frac1{\gamma_p}\log\frac c{|A_p|}-\log2\right]+o(1).
+\end{equation}
+To see this at a single corner, pull back to $s$ using $x=g(z_p e^s)$. The gradient of $\log|G'(x)|$ in this coordinate has singular part $-\nu\,\nabla\log|s|$ and error $O(|s|^{\eta-1})$ by \eqref{eq:corner}. The difference of the squared norms is integrable near zero. Within $|s|<b$ the model integral with $\Re s>t$ divided by $\pi$ is
+\[
+ \frac{\nu^2}{\pi}\int_{-\pi/2}^{\pi/2}\max(0,\log(b\cos\theta/t))\dd\theta
+  =\nu^2\big(\log(b/t)-\log 2\big)+o(1).
+\]
+The physical exclusion $|x-w|<c\epsilon$ instead corresponds to an omitted half-disk of radius $(c\epsilon/|A|)^{1/\gamma}$ up to a relative $o(1)$ change, by \eqref{eq:corner}. The integrable differences converge to the same limit in both procedures. Comparing proves \eqref{eq:lo:ext}.
+
+For the interior fix $\epsilon>0$ small and $M$ large. At each corner integrate first on
+\[
+ |A|t^\gamma M\le|x-w|\le c\epsilon,\qquad x\in D_t.
+\]
+With $r=|x-w|/|A|$, Lemma~\ref{lem:middle} gives for this part of the integral, including $1/\pi$,
+\[
+ \frac{\nu^2}{\alpha}\log\frac{c\epsilon}{|A|t^\gamma M}
+     + O(\epsilon^\sigma+M^{-\sigma/\gamma}).
+\]
+Indeed the integrated error is bounded by a constant times
+\[
+ \int_{t^\gamma M}^{c\epsilon/|A|}
+   (r+t r^{-1/\gamma})^\sigma\frac{\dd r}{r}
+   \le C(\epsilon^\sigma+M^{-\sigma/\gamma})
+\]
+uniformly for all small $t$ at these fixed cutoffs. The inner disks and the region outside $U_\epsilon$ are covered by Lemma~\ref{lem:compact}. Letting $t\downarrow0$ first, then $\epsilon\downarrow0$ and $M\to\infty$, using Lemma~\ref{lem:model} for the inner disks, yields
+\begin{align}
+ \frac1\pi\int_{D_t}|\PS{F_t}|^2\dd A
+ &=E_i^{\rm fp}+\sum_p\frac{\nu_p^2}{\alpha_p}
+       \left[\gamma_p\log(1/t)+\log\frac c{|A_p|}\right]\notag\\
+ &\quad+\sum_p\nu_p^2
+       \left[\log2+\frac{2}{\alpha_p\gamma_p}\log\frac{\alpha_p^2}{\RR_{\gamma_p}}\right]+o(1).
+ \label{eq:lo:int}
+\end{align}
+The terms involving $\log\epsilon$ and $\log M$ have canceled at each corner. Finally $f_t'(0)\to f'(0)$ by kernel convergence. Inserting \eqref{eq:lo:ext} and \eqref{eq:lo:int} into \eqref{eq:smooth} proves Theorem~\ref{thm:L}.
+
+\subsection{Straight-sided polygons}
+For a polygon, where the physical cutoff was considered in \cite{Brolin}, the formula simplifies to a finite expression in the two sets of prevertices. Let $\zeta_p=f^{-1}(w_p)$ and define the magnitudes
+\[
+ B_p=\frac{f'(0)}{\alpha_p}\prod_{j\ne p}|\zeta_p-\zeta_j|^{-\nu_j},
+ \qquad |A_p|=\frac c{\gamma_p}\prod_{j\ne p}|z_p-z_j|^{\nu_j}.
+\]
+By the Schwarz--Christoffel formulas these are the absolute values of the first corner coefficients for $f$ and $g$. In fact the derivatives are
+\[
+ f'(z)=f'(0)\prod_p(1-z/\zeta_p)^{-\nu_p},\qquad
+ g'(z)=c\prod_p(1-z_p/z)^{\nu_p}.
+\]
+The angular parameter derivatives at the prevertices have modulus one. For a disk or inverted exterior disk, the finite part of the energy of $\log|1-z/\zeta_p|$ with a single circular hole of radius $\delta$ at $\zeta_p$ is zero after subtracting $\log(1/\delta)$, as in Lemma~\ref{lem:model}. The cross integral of two distinct such logarithms is $-\log|\zeta_p-\zeta_j|$ by the same Green identity as \eqref{eq:cross}, with the other logarithm singular at a different point. The indentation there contributes $O(\delta|\log\delta|)$ when the normal derivative falls on the smooth factor. The physical cutoffs correspond to radii $(c\epsilon/B_p)^{1/\alpha_p}$ and $(c\epsilon/|A_p|)^{1/\gamma_p}$ up to relative $o(1)$ errors. The right-hand side of \eqref{eq:lo:main} is consequently
+\begin{align*}
+ &4\log\frac{f'(0)}c+\sum_p \frac{\nu_p^2}{\alpha_p}\log\frac{B_p}{|A_p|}
+   +\sum_p \frac{2\nu_p^2}{\alpha_p\gamma_p}\log\frac{\alpha_p^2}{\RR_{\gamma_p}}\\
+ &\qquad-\sum_{p\ne j}\nu_p\nu_j
+   \log\big(|\zeta_p-\zeta_j|\,|z_p-z_j|\big),
+\end{align*}
+where the last sum uses ordered pairs.
+
+For a regular $m$-gon centered at zero with $c=1$ and $\nu=2/m$, both sets of prevertices are the $m$th roots of unity after rotation. The exterior side length gives the circumradius $R$ and integrating the interior derivative from $0$ to $1$ gives $f'(0)$,
+\[
+ R=\frac{2^\nu\mathrm B(1/2,\gamma/2)}{m\sin(\pi/m)},\qquad
+ f'(0)=\frac{mR}{\mathrm B(1/m,\alpha)}.
+\]
+Thus the limit in \eqref{eq:lo:main} equals
+\[
+ 4\log f'(0)+m\nu^2\left[
+ \frac1\alpha\log\frac{f'(0)\gamma}{\alpha\,m^{2\nu}}
+ +\frac{2}{\alpha\gamma}\log\frac{\alpha^2}{\RR_\gamma}-2\log m\right].
+\]
+
+
+\section{Physical disk excision and zeta determinants}
+\subsection{The interior and exterior quotient}
+Write $\LD_h(U)=\log\det_\zeta\Delta_{U,h}$ for the logarithm of the zeta determinant of the positive Dirichlet Laplacian on the domain $U$ with metric $h$. Use the Friedrichs extension. The subscript is dropped for the Euclidean metric. For $0<a<2$ put
+\[
+ S_a=\{z:0<|z|<1,\ |\arg z|<\pi a/2\},\qquad
+ K(a)=-5\log a-12\big(\LD(S_a)-\LD(S_1)\big).
+\]
+Thus $S_1$ is a half-disk and $K(1)=0$. The individual constants are those of ordinary finite circular sectors, as studied for example in \cite{AKR}.
+
+Let $D$ be a bounded Jordan domain with analytic sides meeting at nondegenerate corners $w_p$ of interior and exterior angles $\pi\alpha_p$ and $\pi\gamma_p$, $\gamma_p=2-\alpha_p$. Denote the exterior, including infinity, by $D^*$ and put $\nu_p=\gamma_p-1$. We translate and rescale so $0\in D$ and $\capd(\overline D)=1$. Let
+\[
+ f\colon\D\to D,\qquad g\colon\D^*\to D^*,\qquad
+ f(0)=0,\quad f'(0)>0,\quad g(z)=z+O(1)
+\]
+be the conformal maps, with $\D^*$ the exterior disk. For $F=f^{-1}$, $G=g^{-1}$ let $\PS\Phi=\Phi''/\Phi'$. Write $U_\epsilon=\bigcup_p B(w_p,\epsilon)$ and define
+\begin{align*}
+ E_i&=\lim_{\epsilon\downarrow0}
+  \left[\frac1\pi\int_{D\setminus U_\epsilon}|\PS F|^2\dd A-
+             \sum_p\frac{\nu_p^2}{\alpha_p}\log(1/\epsilon)\right],\\
+ E_e&=\lim_{\epsilon\downarrow0}
+  \left[\frac1\pi\int_{D^*\setminus U_\epsilon}|\PS G|^2\dd A-
+             \sum_p\frac{\nu_p^2}{\gamma_p}\log(1/\epsilon)\right],\\
+ \Iraw(D)&=E_i+E_e+4\log f'(0).
+\end{align*}
+The subtractions follow from the corner expansion used below. This is the equal physical disk finite part of the usual Loewner energy formula \cite[(1.7)]{JV}. The integral in the exterior uses the Euclidean chart.
+
+Choose any smooth conformal metric $h$ on $\Sph$ equal to the Euclidean metric on a neighborhood of $\overline D\cup\overline\D$. Set
+\[
+ \log\ZQ(D)=\LD(D)-\LD(\D)+\LD_h(D^*)-\LD_h(\D^*).
+\]
+
+\begin{theorem}\label{thm:bridge}
+The quotient $\ZQ(D)$ is independent of the choice of $h$ above. One has
+\begin{align}
+ -12\big(\LD(D)-\LD(\D)\big)
+     &=E_i+4\log f'(0)+\sum_p K(\alpha_p),\label{eq:ze:int}\\
+ -12\big(\LD_h(D^*)-\LD_h(\D^*)\big)
+     &=E_e+\sum_p K(\gamma_p).\label{eq:ze:ext}
+\end{align}
+Consequently
+\begin{equation}\label{eq:ze:main}
+ \Iraw(D)=-12\log\ZQ(D)-\sum_p\big(K(\alpha_p)+K(\gamma_p)\big).
+\end{equation}
+The exterior difference in \eqref{eq:ze:ext} is also
+\begin{equation}\label{eq:ann}
+ \lim_{R\to\infty}\big(\LD(g(A_R))-\LD(A_R)\big),\qquad
+ A_R=\{1<|z|<R\}.
+\end{equation}
+\end{theorem}
+The angle terms occur even though the conformal metric near the curve is fixed. They compare physical coordinate excision to zeta regularization. The statement concerns the two domains cut out by a planar Jordan curve, with complementary angles at each corner. The isometric mirror double of a geodesic polygon is a different geometric problem, discussed in \cite{K}. For the smooth Loewner determinant relation see \cite{W}. Together with the comparison in Theorem~\ref{thm:L}, equation \eqref{eq:ze:main} gives the determinant formula of Theorem~\ref{thm:complete}.
+
+\subsection{Conformal localization}
+We use the following forms of the heat and conformal anomaly formulas for curvilinear polygons, including smooth arcs and finitely many angles in $(0,2\pi)$. In the flat case, for positive Dirichlet Laplacians,
+\begin{equation}\label{eq:heat}
+ \tr e^{-t\Delta_U}=\frac{|U|}{4\pi t}
+    -\frac{|\partial U|}{8\sqrt{\pi t}}
+    +\frac{\chi(U)}6+\sum_v\frac{a_v+a_v^{-1}-2}{24}+o(1),
+\end{equation}
+where $a_v$ is the angle divided by $\pi$ and $\chi$ denotes Euler characteristic.
+ For a smooth conformal change $h_1=e^{2u}h_0$ up to every corner, the Polyakov--Alvarez formula gives
+\begin{align}
+ \PP(u;U,h_0)&:=-12\big(\LD_{h_1}(U)-\LD_{h_0}(U)\big)\notag\\
+ &=\frac1\pi\int_U(|\nabla u|^2+2K_0 u)\dd A_0
+   +\frac1\pi\int_{\partial U}(2k_0u+3\partial_n u)\dd l_0
+   +\sum_v(a_v^{-1}-a_v)u(v).
+ \label{eq:pa}
+\end{align}
+Here $K_0$ is Gaussian curvature, $k_0$ is geodesic curvature positive for the boundary of a flat disk, and the normal derivative is outward. See \cite[Theorem~1.6]{AKR} and \cite[Theorems~1 and 2]{KrHeat} for polygons, including the multiply connected case needed below. For the heat expansion see also \cite[Theorem 1.2]{NRS}, and for a Jordan boundary \cite[Theorems H and I]{PW}. The normal term either integrates to zero or cancels locally in every application below. In particular, for a Euclidean conformal map smooth and nondegenerate on the closure one takes $u=\log|\Phi'|$. Then $u$ is harmonic and the total normal derivative term vanishes. In applying \eqref{eq:pa} below we always keep angles fixed. For a similarity of scale $b>0$, \eqref{eq:heat} gives
+\begin{equation}\label{eq:scale}
+ -12\big(\LD(bU)-\LD(U)\big)=24\zeta_U(0)\log b,
+ \qquad 24\zeta_{S_a}(0)=a+a^{-1}+3 .
+\end{equation}
+The latter formula includes two right angles at the ends of the circular arc.
+
+We recall the Brownian loop identity for a relative determinant, following Dub\'edat \cite[Proposition 2.1]{Dub} for smooth boundaries and the localization argument of Peltola and Wang \cite[Section 6]{PW}. We give details to allow angle changes in the cap domains.
+\begin{lemma}\label{lem:local}
+Let $X$ be a bounded planar curvilinear polygon, possibly multiply connected, covered by relatively open subsets $U,V\subset X$ with the same boundary regularity, as also for $U\cap V$. Suppose the closures of $X\setminus U$ and $X\setminus V$ are separated by positive distance. Then the combination
+\[
+ \LD(X)-\LD(U)-\LD(V)+\LD(U\cap V)
+\]
+is invariant under conformal bijections onto other such configurations, with no requirement that the map preserve angles at the outer boundary. It remains invariant for independent smooth conformal metrics on the two configurations, using a single ambient metric and its restrictions within each. For a disjoint union we sum the log determinants over its components.
+\end{lemma}
+
+\begin{proof}
+Work first in Euclidean metrics. The inclusion-exclusion combination of heat traces is the total mass of rooted Brownian bridges in $X$ of duration $t$ visiting both $X\setminus U$ and $X\setminus V$, integrated over their initial point with the free heat kernel factor $(4\pi t)^{-1}$. We use Brownian motion with generator the usual sum of second derivatives. The combination is exponentially small as $t\downarrow0$ by the positive separation and the Gaussian bridge bound. It also decays exponentially at infinity by boundedness of $X$. The Mellin formula for the spectral zeta functions and $1/\Gamma(s)=s+O(s^2)$ show that the negative of the displayed determinant combination is the integral of the bridge mass against $\dd t/t$. This is precisely the Brownian loop mass of the unrooted event of hitting the two sets, which is conformally invariant by \cite{LW}, see also \cite[Section 2.4]{PW}. For a smooth change of metric each local term in \eqref{eq:pa} cancels in the combination, including all vertex terms. Indeed near every point one of $U,V$ agrees with $X$ and the other with $U\cap V$, by separation. This proves the lemma. It applies also on the sphere when each configuration can be placed in a bounded chart, using a separate chart for each.
+\end{proof}
+
+\subsection{Removing the singular prevertices}
+First use the interior map $\Phi=f$. We will also use the identical local calculation for the exterior map $\Phi=g$. Let $X$ be its source domain, the disk for $f$ and the exterior disk or the annulus $A_R$ for $g$. Both the source metric and the image metric are taken flat near the boundary circle that corresponds to $\partial D$. For each prevertex $\xi$ take coordinates $z=\xi e^{-s}$ for $f$, $z=\xi e^s$ for $g$. Write $a=\alpha_p$ or $a=\gamma_p$, respectively. The logarithm of the conformal scale factor near the corner is $u=\log|\Phi'|$. Lehman's analytic corner expansion \cite{Lehman} gives
+\begin{equation}\label{eq:localexp}
+ \Phi(z)=w_p+B s^a(1+O(|s|^\eta)),\qquad
+ u(z)=\log(a|B|)+(a-1)\log|s|+O(|s|^\eta),
+\end{equation}
+for some $\eta>0$ and $B\ne0$ depending on the corner and the side. The errors may be differentiated any fixed number of times with one corresponding inverse power per derivative. Indeed the general expansions hold on enlarged sectors with termwise differentiation, and the positive exponent may be decreased to absorb logarithms. The same estimates imply that near $w_p$ the pre-Schwarzian of the inverse map equals $(1/a-1)/(w-w_p)+O(|w-w_p|^{-1+\eta'})$ for some $\eta'>0$. This proves convergence of the two physical finite parts above, since the aperture at distance $r$ is $\pi a+O(r)$.
+
+Take $b>0$ small. Let $V$ be the union of the disjoint caps $|s|<b$ inside $X$ and $U$ the region outside the closed caps $|s|\le b/2$, so $U\cap V$ is a union of half-annuli. Use Lemma~\ref{lem:local} to compute the relative determinant for the whole map. With metrics understood, set
+\[
+ \Delta_\Phi(Y)=-12\big(\LD(\Phi(Y))-\LD(Y)\big).
+\]
+The metrics are restricted from their respective global domains in this notation. The lemma gives exactly
+\begin{equation}\label{eq:split}
+ \Delta_\Phi(X)=\PP(u;U,h_0)-\PP(u;U\cap V,h_0)+\Delta_\Phi(V).
+\end{equation}
+Indeed the map is smooth and nondegenerate up to the boundary in both terms where \eqref{eq:pa} is used. The cuts at $b/2$ and $b$ meet the original boundary orthogonally in both charts.
+
+We calculate the contributions from one corner. The area terms of \eqref{eq:pa} on the right of \eqref{eq:split} are integrated on $X$ outside the caps $|s|\le b$. Compare the gradient integral there with the finite part defined by omitting the physical disk of radius $\epsilon$ about $w_p$ in the image coordinates. In the flat neighborhood, the gradient integral is exactly that of the inverse pre-Schwarzian after change of variables.
+ The cap maps to a region cut off at radius $|B|b^a(1+O(b^\eta))$. The excess over the physical finite part from this corner, including the normalization $1/\pi$, is therefore
+\begin{equation}\label{eq:gradient}
+ -\frac{(a-1)^2}{a}\log|B|-(a-1)^2\log b+o(1).
+\end{equation}
+Every boundary contribution at the inner semicircle $|s|=b/2$ cancels. The curvature integral on the original smooth boundary loses a portion of size $O(b|\log b|)$, which tends to zero. The normal derivative integral vanishes separately on each cut domain in the Euclidean case by harmonicity. In the sphere case below it also vanishes by the curvature normalization, which we verify there. On the semicircle $|s|=b$ the half-annulus has integrated curvature $\pi+O(b)$ and at each end the angle is $\pi/2$. Hence the curvature and vertex terms subtracted at this outer cut are
+\begin{equation}\label{eq:five}
+ -(2+2\cdot\tfrac32)\big(\log(a|B|)+(a-1)\log b\big)+o(1).
+\end{equation}
+The curvature statement follows directly by parametrizing the semicircle in the flat $z$ chart, since the coordinate change has smooth nonvanishing derivative of modulus one at zero.
+
+Finally the source cap, after translation, rotation and dilation by $1/b$, converges to $S_1$. The target cap, after translation, rotation and dilation by $1/(|B|b^a)$, converges to $S_a$. These convergences are $C^3$ on each closed side in regular parametrizations. For the circular cuts this follows from \eqref{eq:localexp} and its derivatives on $|s|=b$. The other two sides are subarcs of fixed smooth arcs, so after rescaling and arclength parametrization they converge smoothly to straight radial segments. All three opening angles are fixed. Lemma~\ref{lem:continuity} below and \eqref{eq:scale} now give for the cap term
+\begin{equation}\label{eq:cap}
+ -12\big(\LD(S_a)-\LD(S_1)\big)
+ +(a+a^{-1}+3)\log(|B|b^a)-5\log b+o(1).
+\end{equation}
+
+Adding \eqref{eq:gradient}, \eqref{eq:five} and \eqref{eq:cap}, the coefficients of $\log|B|$ and $\log b$ are
+\[
+ -\frac{(a-1)^2}{a}-5+(a+a^{-1}+3)=0,\qquad
+ -(a-1)^2-5(a-1)+a(a+a^{-1}+3)-5=0 .
+\]
+The remaining local term is precisely $K(a)$. This cancellation explains why the physical cutoff is particularly convenient for the determinant quotient.
+
+For the interior, the curvature integral over the whole unit circle in \eqref{eq:pa} equals $4\log f'(0)$ by harmonic averaging of $\log|f'|$. The integrable boundary singularities permit this averaging by \eqref{eq:localexp}. This proves \eqref{eq:ze:int}. For $A_R$, the means of $\log|g'|$ on the two circles are both zero from $g'(\infty)=1$, hence their curvature integrals vanish. The remaining physical finite part tends to $E_e$ as $R\to\infty$, since $\PS G(w)=O(|w|^{-3})$ at infinity. This proves the corresponding limit in \eqref{eq:ann}.
+
+\subsection{Compactification at infinity}
+The exterior determinant difference is unchanged when $h$ is replaced by another smooth conformal metric flat with the same Euclidean normalization near $\overline D\cup\overline\D$. Indeed the Weyl factor is then supported in the common exterior away from the two boundaries, and all terms in \eqref{eq:pa} cancel. We may therefore choose a convenient metric depending on a large parameter $L$. Take
+\[
+ h_L=e^{2\phi_L(z)}|dz|^2,\qquad
+ \phi_L(z)=\phi(|z|/L),
+\]
+where $\phi$ is smooth, vanishes on $[0,1]$ and equals $-2\log r$ for $r\ge2$. The metric extends smoothly and positively through infinity. Use $h_L$ on the two exteriors, so the logarithmic scale factor in the source is
+\[
+ u(z)=\log|g'(z)|+\phi_L(g(z))-\phi_L(z).
+\]
+
+The total normal derivative in \eqref{eq:pa} is zero on the cut exterior $U$ of \eqref{eq:split}. Indeed the conformal curvature transformation gives its value as the difference of the two integrated curvatures on $U$ and $g(U)$, both $4\pi$ since the entire curvature support is included. On $U\cap V$ the factor is harmonic in the flat metric. The curvature integral along the inner boundary of the source is zero in the limit of small caps by the same mean value argument as for the annulus.
+
+For $L$ large, $u=\log|g'|$ up to radius $L/2$. For $|z|\ge L/2$,
+\[
+ |u(z)|\le C/|z|,\qquad |\nabla u(z)|\le C/|z|^2.
+\]
+Indeed $g(z)=z+O(1)$, $g'(z)=1+O(|z|^{-2})$, and the first two Euclidean derivatives of $\phi_L$ are bounded by $C/|z|$ and $C/|z|^2$ in this region. The Dirichlet integral beyond $L/2$ is $O(L^{-2})$, while the curvature term is $O(L^{-1})$ since the curvature measure has uniformly bounded total variation and support in $L\le|z|\le2L$. Taking the small-cap limit at fixed $L$ and then letting $L\to\infty$ gives exactly the same result as \eqref{eq:ann}. This proves \eqref{eq:ze:ext} and \eqref{eq:ze:main}, conditional only on the continuity lemma below.
+
+\subsection{Uniform heat estimate for the shrinking caps}
+We justify the continuity input directly to avoid assuming that a pointwise heat expansion has a uniform remainder across a family of domains.
+
+\begin{lemma}\label{lem:continuity}
+Let bounded Jordan domains $V_j$ with finitely many smooth sides converge to such a domain $V_0$ by $C^3$ convergence of regular parametrizations on each closed side. Suppose the number of sides and each angle are fixed, with every angle strictly between $0$ and $2\pi$. Then $\LD(V_j)\to\LD(V_0)$.
+\end{lemma}
+
+\begin{proof}
+Write $V$ for a member of the family. We show that the remainder in \eqref{eq:heat} is $O(t^{1/8})$ uniformly. All local constants can be chosen uniformly, since the sides converge with their derivatives in regular parametrizations, the limiting sides do not meet except at common endpoints, and the angles are fixed.
+
+For $x\in V$ let $q_V(t,x)$ be the probability that a planar Brownian bridge of duration $t$ from $x$ back to $x$ exits $V$, with free kernel $(4\pi t)^{-1}\exp(-|x-y|^2/(4t))$. Set $q_V=1$ outside $V$. Then
+\begin{equation}\label{eq:deficit}
+ |V|-4\pi t\tr e^{-t\Delta_V}=\int_V q_V(t,x)\dd A(x).
+\end{equation}
+The probability of a bridge excursion by a distance at least $d$ from its initial point is $O(e^{-c d^2/t})$ by the one-dimensional reflection bound in each coordinate. Indeed reflection at a level $a>0$ gives the ratio of free one-dimensional kernel values at $2a$ and $0$, hence a crossing probability $e^{-a^2/t}$. Take both signs in both coordinates with $a=d/\sqrt2$. In particular if two domains are nested in a ball of radius $d$ about $x$, their exit probabilities obey the reverse inequality up to this error. All comparisons below use $d$ comparable to $\ell=t^{3/8}$, with exponentially small cost. Vertex disks will have radius $\ell$.
+
+\smallskip\noindent
+\emph{Vertex disks.}
+Near each vertex the domain is a graph region above two curves tangent to the rays of an infinite sector, after a rotation. This description holds also for reentrant angles using the interior bisector as vertical axis. On the disk of radius $3\ell$ the domain is bracketed by vertical translates of that sector at distances $O(\ell^2)$ by the second derivative bounds. Thus, on the disk of radius $\ell$ about the vertex, the integral in \eqref{eq:deficit} differs from the tangent sector integral by $O(\ell^3)$. In detail, integrate $\1_V$ and $1-q_V$ separately over the disk. Each integrand is increasing under local domain inclusion up to the excursion error, and translating the disk by $O(\ell^2)$ changes its area in symmetric difference by $O(\ell^3)$.
+
+For the infinite sector $W$ of angle $\pi a$, the integral over $W\cap B(0,\ell)$ is
+\begin{equation}\label{eq:wedge}
+ \sqrt\pi\,\ell\sqrt t+C(a)t+O(t^{3/2}/\ell).
+\end{equation}
+To see this scale the bridge to duration one and write $R=\ell/\sqrt t$. In narrow angular collars inside the two rays, of fixed sufficiently small opening $\theta_0<\pi/2$, the difference of the exit probability from the half-plane probability $e^{-y^2}$ is $O(e^{-c|x|^2})$ at distance $y$ from the relevant line. Off the two collars the exit probability itself has this bound. These estimates follow by local comparison since the distance to the other ray and the vertex in each collar is comparable to $|x|$. The errors therefore integrate to a constant with exponentially small tail. Each half-plane term integrates to
+\[
+ \int_0^{R\sin\theta_0}
+   \big(\sqrt{R^2-y^2}-y\cot\theta_0\big)e^{-y^2}\dd y
+ =\tfrac{\sqrt\pi}{2}R-\tfrac12\cot\theta_0+O(R^{-1}),
+\]
+proving \eqref{eq:wedge}.
+
+\smallskip\noindent
+\emph{Side collars.}
+Outside the vertex disks it suffices to integrate to inward normal depth $c_0\ell$, with $c_0>0$ sufficiently small. Indeed points farther from the boundary have exponentially small exit probability. For points at smaller distance, a closest boundary point is on a side away from its ends by arclength at least a fixed multiple of $\ell$. Uniform regularity and angular separation then give disjoint normal collars with coordinates $(s,y)$ of arclength and inward normal depth and area factor $1-k(s)y$, where $k$ is the signed curvature positive for a convex circle. One can replace the disk exclusions by taking $\ell\le s\le L-\ell$ on each side of length $L$, at total cost
+\[
+ O(\ell^2\sqrt t+t^{3/2}/\ell).
+\]
+Indeed near an end with $s\asymp\ell$ the squared distance to the vertex is $s^2+y^2+O(s^2 y+s^4)$. The two exclusions can differ only on an arclength of order $\ell^2+y^2/\ell$ at depth $y$. Integrate this against the bound $Ce^{-cy^2/t}$ valid throughout the relevant collars.
+
+At each footpoint on a remaining side replace $V$ by its osculating disk for $k>0$, the exterior of the osculating circle for $k<0$, and the tangent half-plane for $k=0$. The integrated error in $y$ is $O(\ell^3)$ uniformly in $s$. Indeed on a ball of radius $c_1\ell$ about the footpoint the graphs agree to second order with a uniform cubic bound, and there are no other boundary pieces. We take $c_0<c_1/2$. Bracket the graph by the two normal translates of the model by $O(\ell^3)$. Translation in $y$ changes the integral against $1-k(s)y$ by at most $C\ell^3$ from the shifted endpoints and the shifted weight, since the exit probability is bounded by one. Local comparison proves the estimate.
+
+The model normal integral including its area factor is
+\begin{equation}\label{eq:side}
+ \frac{\sqrt\pi}{2}\sqrt t-\frac{k}{3}t+O(t^{3/2})
+\end{equation}
+uniformly for bounded $k$. For zero curvature this is immediate. For both signs we use the smooth Dirichlet heat expansion through the constant term with remainder $O(\sqrt t)$ on a fixed smooth domain, see \cite[(2.21), Section 5.2]{Va}. For positive curvature use rotational symmetry and the classical smooth heat trace expansion of the unit disk, rescaled to radius $r=1/k$. The full boundary contribution to \eqref{eq:deficit} is $\frac{\sqrt\pi}2(2\pi r)\sqrt t-\frac{2\pi}{3}t+O(t^{3/2}/r)$, by the smooth expansion. Divide by $2\pi r$. The omitted normal tail starting at $c_0\ell$ is exponentially small by the Gaussian bound, uniformly also for large $r$.
+ For negative curvature use the smooth annulus $r<|x|<2r$ with $r=1/|k|$, subtracting the outer boundary term of a disk of radius $2r$. The annulus has Euler characteristic zero. The two collars can first be taken of width $r/4$, since comparisons with the corresponding full models on these collars and the deficit on the complement cost at most $Cr^2e^{-cr^2/t}$. Scaling the smooth expansion for the fixed annulus and then dividing by $2\pi r$ gives \eqref{eq:side}. Again the normal tail from $c_0\ell$ onward is exponentially small.
+
+Summing the side and vertex terms restores the full perimeter at order $\sqrt t$. The missing curvature integrals of the two length-$\ell$ pieces on each side contribute $O(t\ell)$. The combined error in \eqref{eq:deficit} after the constant multiple of $t$ is
+\[
+ O(\ell^3+\ell^2\sqrt t+t^{3/2}/\ell+t\ell+t^{3/2})=O(t^{9/8}).
+\]
+The coefficient of $t$ is identified for each fixed domain by \eqref{eq:heat}, so no evaluation of $C(a)$ in \eqref{eq:wedge} is necessary. This proves the uniform claim.
+
+Finally for fixed $t>0$ the heat traces converge by the bridge representation. Indeed a bridge from an interior point either stays in a compact subset or visits the open exterior, almost surely. After hitting the boundary it enters the exterior immediately by the exterior cone condition, the strong Markov property for Brownian motion and absolute continuity of the bridge before its terminal time. The cone assertion follows also by Brownian scaling and the zero-one law at time zero. Here absolute continuity is used on the intervals $[0,t-1/m]$ and hitting at $t$ itself is excluded by the endpoint. Boundary points form a set of area zero. Membership stabilizes on compact subsets of the interior and of the open exterior by uniform convergence of the boundary parametrizations and winding numbers. Thus convergence of the domains and dominated convergence apply. For large times domination follows from a common containing disk. The areas, perimeters and constant heat coefficients converge. Subtracting the three heat terms on $0<t<1$ in the Mellin formula for $\zeta$ leaves an integral converging with its first derivative near zero by the uniform bound. This proves the lemma.
+\end{proof}
+
+\section{The common finiteness criterion away from the corners}\label{sec:rough}
+We now drop all geometric regularity hypotheses off fixed neighborhoods of the marked corners. The estimates of this section concern existence and finiteness. They require no uniform rate at the rough part of the curve.
+
+\begin{theorem}\label{thm:rough}
+Let $D$ be a bounded Jordan domain. Suppose that near each of finitely many marked boundary points $w_p$ there are two regular analytic sides meeting with $0<\alpha_p<2$, $\alpha_p\ne1$, with the notation of Theorem~\ref{thm:main}. Assume nothing else about the boundary. Compute $a_D,b_D$ using only the marked corners. Each of the three left sides in \eqref{eq:hard}--\eqref{eq:FP}, after subtraction of its displayed leading logarithm, has a limit in $\R\cup\{+\infty\}$. All three are finite exactly when
+\begin{equation}\label{eq:rough}
+ \mathcal J_D:=\int_{\D^*}\left|
+ \frac{g''(z)}{g'(z)}-\sum_p\beta_p\frac{z_p}{z(z-z_p)}
+ \right|^2\dd A(z)<\infty .
+\end{equation}
+If this fails, all three limits are $+\infty$. In the finite case $\partial D$ is automatically a quasicircle and \eqref{eq:totalhard} and \eqref{eq:const} hold. The set of marked points may be empty.
+\end{theorem}
+
+\subsection{A determinant comparison}
+Let $M_p=U_p K_p U_p$ as in Section~\ref{sec:operators} and $P_{>L}=I-P_L$. For all sufficiently large $L$ the model
+\[
+ M=P_{>L}\Big(\sum_p M_p\Big)P_{>L}
+\]
+is a strict contraction. To check this, first note
+\[
+ \limsup_{L\to\infty}\|P_{>L}K_pP_{>L}\|\le|\beta_p|.
+\]
+Indeed Schur's test with weights $j^{-1/2}$ gives the supremum over $k>L$ of $\sum_{j>L}|c_p(\log(j/k))|/j$ as an upper bound.
+ The full sum over $j\ge1$ tends as $k\to\infty$ to $\int_{\R}|c_p|=|\beta_p|$ by Riemann summation in $j/k$. Both tails are uniformly controlled by the exponential estimate in \eqref{eq:symbol}.
+
+For $M_{p,L}=P_{>L}M_pP_{>L}$ and $p\ne q$ one has
+\begin{equation}\label{eq:almost}
+ \|M_{p,L}(M_{q,L})^*\|_1+
+ \|(M_{p,L})^* M_{q,L}\|_1=O(1/L),
+\end{equation}
+where $\|\cdot\|_1$ denotes trace norm for an operator. Indeed the first product is the sum over $j>L$ of rank-one matrices with factor $(z_p\overline z_q)^j$ and vectors $v_{p,j},v_{q,j}$ having entries
+\[
+ (v_{p,j})_k=\1_{\{k>L\}}z_p^k c_p(\log(j/k))/\sqrt{jk}.
+\]
+By \eqref{eq:symbol}, $\|v_{p,j}\|=O(j^{-1/2})$ and $\|v_{p,j+1}-v_{p,j}\|=O(j^{-3/2})$ by differentiation in $j$. The rank-one matrices before modulation are $O(j^{-1})$ in trace norm with successive differences $O(j^{-2})$. Summation by parts gives the first bound and symmetry gives the second. Now $M^*M$ differs by $o(1)$ in norm from the sum of the diagonal products $(M_{p,L})^*M_{p,L}$. This sum has the same norm as the block matrix $(M_{p,L}(M_{q,L})^*)_{p,q}$ by considering the column of the operators $M_{p,L}$. Thus $\limsup\|M\|\le\max_p|\beta_p|<1$. If there are no marked corners take $M=0$.
+
+Fix one such $L$. The determinant conclusions of Sections~\ref{sec:operators}--\ref{sec:cutoffs} apply to $M$. Removing finitely many rows and columns gives the required gain in Lemma~\ref{lem:sum} since $\min(j,k)\le L$ there. More explicitly, the removed rescaled terms are bounded by
+$C_L e^{-\nu|\log(j/k)|}(j^{-\nu}+k^{-\nu})$ for $0<\nu<\min_p\gamma_p$. In particular the two determinant limits for $M$ have leading coefficient $a_D$ and difference $\sum_p\mathcal T(\gamma_p)$.
+
+Write $R=B-M$ in this section. For the hard cutoff take $(D_o,D_i)=(P_n,I)$, and for the smooth one take $D_o=D_i=\operatorname{diag}(e^{-tj})_{j\ge1}$. Write
+\[
+ Q_X=D_o X D_i^2 X^*D_o,\qquad L_X=-\log\det(I-Q_X).
+\]
+In both cases $Q_B,Q_M$ are positive trace class and strictly contractive. Indeed the Grunsky inequality gives $\|B\|\le1$ for every Jordan domain. For the smooth cutoff the diagonal entries are strictly bounded below one at each $t>0$.
+For the hard cutoff we check positivity without a boundary area assumption. Translate $D$ to contain zero. Let $D(t)$ be the bounded component cut out by $g(e^t\T)$, with capacity $ce^t$. Its Grunsky matrix is $D_tBD_t$. Apply \cite[Proposition 1.1]{JV} to these analytic boundaries. For fixed $n$, as $t\downarrow0$, compression of $(D_tBD_t)(D_t B^*D_t)$ to the first $n$ coordinates converges in norm to $P_nBB^*P_n$ on this space. The domains decrease to $\overline D$. Thus by dominated convergence
+\[
+ \det(I-P_nBB^*P_n)=
+  \frac{\int_{\overline D^{\,n}}\prod_{i<j}|w_i-w_j|^2\prod_j\dd A(w_j)}
+       {\pi^n c^{n(n+1)}}>0.
+\]
+This proves strict contractivity of the finite positive compression. On a rough Jordan curve of positive area the hard cutoff in Theorem~\ref{thm:rough} is understood in this operator sense, with the integral over the closure. In the finite case the boundary has area zero since it is a quasicircle.
+
+In the next subsections we prove
+\begin{align}
+ &M D_i^2 R^* \longrightarrow MR^*\quad\text{in trace norm in both limits},
+ \label{eq:mix}\\
+ &R\text{ is Hilbert--Schmidt}\quad\Longleftrightarrow\quad
+              \mathcal J_D<\infty,
+ \label{eq:rhs}
+\end{align}
+with $\partial D$ a quasicircle when \eqref{eq:rough} holds. We first deduce the theorem. In fact
+\[
+ Q_B-Q_M= D_o R D_i^2 R^*D_o +D_o(MD_i^2R^*+RD_i^2M^*)D_o .
+\]
+
+If $R$ is Hilbert--Schmidt the difference tends in trace norm to $BB^*-MM^*$. Also $\|B\|<1$ by quasicircularity. Hence
+\[
+ L_B-L_M=\int_0^1
+ \tr\left((I-Q_M-u(Q_B-Q_M))^{-1}(Q_B-Q_M)\right)\dd u
+\]
+has a finite limit independent of the cutoff, by strong convergence of the uniformly bounded resolvents and trace-norm convergence of the difference. If $R$ is not Hilbert--Schmidt, convexity gives
+\[
+ L_B-L_M\ge\tr\left((I-Q_M)^{-1}(Q_B-Q_M)\right)
+          \ge\|D_oRD_i\|_2^2-O(1)\longrightarrow+\infty .
+\]
+Here $\|\cdot\|_2$ is the Hilbert--Schmidt norm. The first inequality follows by differentiating the log determinant twice on the segment, giving the trace of the square of the self-adjoint difference sandwiched by inverse square roots. The second follows from \eqref{eq:mix} and $(I-Q_M)^{-1}\ge I$. Divergence follows by Fatou's lemma on matrix entries. This proves the asserted dichotomy for both determinants. The Fekete--Pommerenke limit always exists by Theorem~\ref{thm:fp}. Its finiteness implies finite exterior energy of $H$, hence \eqref{eq:rough} by the last part of the proof of Corollary~\ref{cor:qc}, which uses only local power estimates for this implication. Conversely \eqref{eq:rough} implies quasicircularity by the argument below, so the corollary applies.
+
+\subsection{Localizing the corner matrices}
+Let $\mathcal V\colon\ell^2\to L^2(\D,\dd A/\pi)$ be the isometry sending the $j$th basis vector to $\sqrt j\,z^{j-1}$. For small $0<\lambda<1/2$ write
+\[
+ W(z)=\prod_p|1-z_pz|^\lambda,\qquad u_p=\bar z_p .
+\]
+We also write $W$ for the corresponding multiplication operator.
+
+\begin{lemma}\label{lem:localtrace}
+For every nonincreasing diagonal contraction $D'=\operatorname{diag}(d_j)$ with $0\le d_j\le1$, $W\mathcal V D'M$ is trace class. As $D'\to I$ strongly, these products tend to $W\mathcal V M$ in trace norm. Moreover if $V$ is a measurable subset of the disk at positive distance from $u_p$, then $\1_V W^{-1}\mathcal V M_p$ is trace class.
+\end{lemma}
+\begin{proof}
+Fix a corner $p$. Consider the rows indexed by $J\le j<2J$ with $J$ dyadic. After extracting $z_p^j z^{j-1}$, the remaining row vectors for $\mathcal V M_p$ have entries $z_p^k c_p(\log(k/j))/\sqrt k$. Their norms are bounded and their successive differences are $O(1/J)$ by \eqref{eq:symbol}. Multiplication by $d_j$ keeps their supremum and total variation bounded, by monotonicity. All partial sums of the extracted functions on the block are bounded in magnitude by
+\[
+ C |z|^{J-1}\min\{J,|1-z_p z|^{-1}\}.
+\]
+Multiplying by $W$ gives $L^2$ norm $O(J^{-\lambda})$. Indeed the radial integral of $|z|^{2J-2}$ is $O(J^{-1})$ with area measure, and the angular integral of the remaining squared factors is $O(J^{1-2\lambda})$ uniformly in radius. For the latter use
+$|1-z_p z|^\lambda\min(J,|1-z_p z|^{-1})
+ \le C(J^{-1}+|\arg(z_p z)|)^{\lambda-1}$.
+For the weight $\1_V W^{-1}$ instead, the norm is $O(J^{-1/2})$ since the possible inverse powers at the other points have uniformly integrable squares on concentric circles.
+
+Summing by parts in the block writes its operator as a sum of rank-one operators formed from such partial sums and row differences, with one final endpoint term. Thus each block has trace norm $O(J^{-\lambda})$ or $O(J^{-1/2})$, respectively. These bounds sum geometrically and give convergence for strongly convergent diagonals by first keeping only finitely many blocks. Restricting both indices to $>L$ preserves the argument.
+\end{proof}
+
+We shall show that
+\begin{equation}\label{eq:localR}
+ W^{-1}\mathcal V R\colon\ell^2\to L^2(\D,\dd A/\pi)
+             \quad\text{is bounded for some }\lambda>0.
+\end{equation}
+It suffices to prove the bound on finitely supported vectors since multiplication by $W^{-1}$ is closed. Then \eqref{eq:mix} follows since
+\[
+ M^*D_i^2R=(W\mathcal V D_i^2M)^*(W^{-1}\mathcal V R)
+\]
+converges to $M^*R$ in trace norm by Lemma~\ref{lem:localtrace}. Entrywise conjugation gives the desired assertion by symmetry of $M$ and $R$.
+
+\subsection{Comparison with a two-corner domain}
+For an interior point $b$ of $D$ set
+\[
+ h(z)=\frac1{g(1/z)-b},\qquad z\in\D.
+\]
+It is a bounded univalent map of the disk onto a Jordan domain, with the value at zero filled in. The bivariate analytic kernel of $B$ is
+\begin{equation}\label{eq:grkernel}
+ \mathcal B_h(z,v)=\frac1{(z-v)^2}
+       -\frac{h'(z)h'(v)}{(h(z)-h(v))^2}
+  =\sum_{j,k\ge1}\sqrt{jk}\,B_{jk}z^{j-1}v^{k-1}.
+\end{equation}
+Indeed the formula follows by mixed differentiation of the Grunsky expansion and invariance under a postcomposed M\"obius map. The diagonal singularity is removable.
+ For any matrix $X$ defining a bounded operator let $\mathcal B_X$ denote the series in \eqref{eq:grkernel} with coefficients $X$. For a measurable multiplier $a(z)$, Parseval in $v$ gives the identity, allowing infinite values,
+\begin{equation}\label{eq:parse}
+ \|a\mathcal V X\|_2^2
+    =\int_{\D^2}|a(z)\mathcal B_X(z,v)|^2\frac{\dd A(z)\dd A(v)}{\pi^2}.
+\end{equation}
+
+Fix one marked point $u_p$ in disk coordinates and write $\gamma=\gamma_p$. For comparison use the explicit exterior map
+\[
+ g_p^0(1/z)=
+ \frac{-2\gamma z_p}{\left((1-z_p z)/(1+z_p z)\right)^\gamma-1}.
+\]
+Its leading term is $1/z$. The M\"obius map inside the power sends $\D$ onto the right half-plane and the power sends this onto a sector. The last fractional transformation sends the sector onto the exterior of a bounded Jordan domain with two analytic sides and prevertices $u_p,-u_p$ in disk coordinates, both with exterior angle $\pi\gamma$. Let $B^0$ be the Grunsky matrix, and $h^0$ its bounded disk map defined as above. Then by \eqref{eq:remainder},
+\[
+ B^0=M_p+M_{-p}+R^0 ,
+\]
+where $M_{-p}$ denotes the same sampled matrix with phase $-z_p$. The rescaled error bound of Section~\ref{sec:operators} gives, with $\rho_0=\min(1,\gamma)$,
+\[
+ \sum_k|R^0_{jk}|^2
+   \le\frac{C}j\sum_k\frac{\max(j,k)^{-2\rho_0}}k
+   \le C j^{-1-2\rho_0}\log(2j).
+\]
+ Therefore $(1-|z|)^{-\lambda}\mathcal V R^0$ is Hilbert--Schmidt for $\lambda<\min(1/2,\rho_0)$ by radial orthogonality, since
+\[
+ j\int_0^1 r^{2j-1}(1-r)^{-2\lambda}\dd r=O(j^{2\lambda}).
+\]
+On a small neighborhood of $u_p$ this also gives the bound with $W^{-1}$.
+
+We compare $\mathcal B_h$ and $\mathcal B_{h^0}$ near $u_p$. Use local coordinates $z=u_p e^{-s}$ and $v=u_p e^{-\tau}$, multiplying the difference of kernels by the two coordinate derivatives, which are bounded above and below. The first terms in \eqref{eq:grkernel} cancel. The remaining difference involves kernels
+\[
+ \frac{H'(s)H'(\tau)}{(H(s)-H(\tau))^2},\qquad
+ H(s)=H(0)+C_0 s^\gamma(1+O(|s|^\eta)),
+\]
+where $H$ denotes either of the two disk maps in these coordinates, $C_0\ne0$ depends on the map and $\eta>0$ can be chosen common. This uses only the local analytic corner expansion with its derivatives on a slightly enlarged sector, as in \eqref{eq:corner}. With $r=\max(|s|,|\tau|)$ and $d=\min(|s|,|\tau|)$, the difference is bounded by
+\begin{equation}\label{eq:kernelerror}
+ C r^{-2+\eta}(d/r)^{\gamma-1}.
+\end{equation}
+Indeed, for $|s-\tau|\ge c_0 r$ with $c_0>0$ fixed, one has $|s^\gamma-\tau^\gamma|\ge c_1r^\gamma$ by compactness and univalence of the power on the closed enlarged sector, chosen with opening less than $2\pi/\gamma$. The leading powers give identical kernels and the relative remainders are $O(r^\eta)$.
+ Near the diagonal fix $\tau$ and apply the maximum principle to the difference in $|s-\tau|\le c_2|\tau|$ for a sufficiently small constant $c_2$. Indeed the leading double poles cancel, there is no simple pole, and both maps are univalent there since their derivatives divided by the respective derivatives at $\tau$ are uniformly close to one. The boundary estimate just proved applies with a fixed separation constant, and $d\asymp r$ on the disk. This proves \eqref{eq:kernelerror}.
+
+The square of \eqref{eq:kernelerror}, multiplied by $|s|^{-2\lambda}$, is integrable when $\lambda<\min(\eta,\gamma)$. In polar coordinates the integral is bounded by a constant times
+$\int_0^b r^{2\eta-2\lambda-1}\dd r\int_0^1 v^{2\gamma-2\lambda-1}\dd v$ for small $b>0$. When $z$ is still close to $u_p$ but $v$ lies outside a larger fixed neighborhood, all denominators are bounded away from zero by the homeomorphic extensions. Both $h'$ and $(h^0)'$ are square integrable by the area formula, and the weighted $z$ derivatives are locally square integrable by $\lambda<\gamma$. Thus on a sufficiently small neighborhood $V_p$ of $u_p$,
+\[
+ \1_{V_p}W^{-1}\mathcal V(B-B^0)\quad\text{is Hilbert--Schmidt}.
+\]
+All terms from the other marked points and the opposite comparison point are locally trace class by Lemma~\ref{lem:localtrace}. The model's discarded low rows and columns also give Hilbert--Schmidt contributions with this local weight. Indeed the finitely many low rows map into polynomials, and for any fixed low column the entries are $O(j^{-1/2-\gamma})$ with its corresponding angle exponent $\gamma$, so radial orthogonality applies after decreasing $\lambda$. Consequently $\1_{V_p}W^{-1}\mathcal V R$ is Hilbert--Schmidt for every $p$. Off these neighborhoods $W^{-1}$ is bounded. This proves \eqref{eq:localR}.
+
+\subsection{Removing the marked corners}
+Round off all marked corners in small disjoint neighborhoods to get a Jordan domain $D^\sharp$ containing the same interior point $b$. The replacement arcs may be taken smooth, agreeing with the old arcs on open overlap intervals. To construct them, write the two analytic sides near each corner as a single Lipschitz graph over a line, smooth except at its vertex. Mollify the graph and use a smooth cutoff supported in the coordinate patch and equal to one near the vertex. The modification can be kept arbitrarily small in the uniform norm. Thus $D$ and $D^\sharp$ have a common boundary away from the chosen smooth patches. Write $B^\sharp,g^\sharp,h^\sharp$ for the corresponding matrix and maps.
+
+On each common open boundary arc the change of disk coordinates $\ell=(h^\sharp)^{-1}\circ h$ extends conformally across the preimage arc. Indeed the image domains coincide locally on the same side, and the continuous boundary values of the transition lie on the circle. Schwarz reflection applies also to its inverse, regardless of the regularity of the common arc in the image. On smaller such neighborhoods
+\[
+ \mathcal B_h(z,v)=\mathcal B_\ell(z,v)
+       +\ell'(z)\ell'(v)\mathcal B_{h^\sharp}(\ell(z),\ell(v)),\qquad
+ \PS h=\PS\ell+(\PS{h^\sharp}\circ\ell)\ell'.
+\]
+The terms for $\ell$ are bounded there. Hence local square integrability of the respective kernels near the boundary diagonal, and of the pre-Schwarzians near the boundary, is equivalent under this coordinate change. On the smooth replacement arcs the kernels and pre-Schwarzians are locally bounded by smooth boundary regularity of the Riemann map with nonzero derivative and Taylor expansion to third order. For locality, in disk-image coordinates one can first cut out a smooth Jordan subdomain sharing a smaller arc, apply the Kellogg--Warschawski theorem there, and reflect the transition map as above. On the original marked patches the difference kernel for $R$ was proved locally square integrable above, and the singular term of $\PS g$ is exactly the one removed in \eqref{eq:rough}, up to a locally square-integrable error by \eqref{eq:corner}.
+
+To justify passage to the full integrals, cover the remaining compact boundary by finitely many of the common arcs. Off the marked neighborhoods $\mathcal V M$ is locally Hilbert--Schmidt by Lemma~\ref{lem:localtrace}. Away from the diagonal both kernels in \eqref{eq:grkernel} are square integrable by compact separation and the area formula. Near the interior diagonal the kernels are locally bounded. Finally passing from $g$ to $h$ in a collar of the circle changes the pre-Schwarzian, after coordinate inversion, by locally square-integrable terms. Indeed the inversion has bounded pre-Schwarzian there, and the postcomposed fractional transformation contributes a bounded multiple of the derivative of the original map, square integrable on the collar by area. The same applies to $g^\sharp$. These facts and \eqref{eq:parse} prove
+\[
+ \begin{split}
+ R\ \text{Hilbert--Schmidt}
+    &\ \Longleftrightarrow\ B^\sharp\ \text{Hilbert--Schmidt},\\
+ \mathcal J_D<\infty
+    &\ \Longleftrightarrow\ \PS{g^\sharp}\in L^2(\D^*).
+ \end{split}
+\]
+
+We spell out why the equivalence of the two conditions on the right requires no prior quasicircle assumption here. For a bounded conformal disk map $k=h^\sharp$ onto a Jordan domain, write $S_k=(\PS k)'-(\PS k)^2/2$ for its Schwarzian, with the prime in the first term denoting differentiation of $\PS k$. If $B^\sharp$ is Hilbert--Schmidt, then
+\[
+ \int_\D(1-|z|^2)^2 |S_k(z)|^2\dd A(z)<\infty.
+\]
+Indeed $\mathcal B_k(z,z)=-S_k(z)/6$, and point evaluation at $z$ on the disk Bergman space of measure $\dd A/\pi$ has norm $(1-|z|^2)^{-1}$. Apply this in the second variable of the square-integrable kernel.
+ The mean value inequality on disks of radius $(1-|z|)/2$ yields $(1-|z|^2)^2|S_k(z)|\to0$ uniformly at the boundary. Starting instead with $\PS{g^\sharp}\in L^2$, one has $\PS k\in L^2$ by the coordinate changes above, and similarly $(1-|z|^2)|\PS k(z)|\to0$. In either case the Becker--Pommerenke theorem \cite[Theorem 2.6]{TT} gives quasicircularity, since the image is a Jordan domain. The Weil--Petersson criteria in \cite[Theorem 2.12 and Corollary 3.9]{TT} now show that both conditions hold. In using the Schwarzian criterion, postcomposition by a fractional transformation leaves the Schwarzian unchanged, and inversion of the disk coordinate transports the indicated weighted integral to the corresponding exterior integral.
+
+This proves \eqref{eq:rhs}. When the conditions hold, $\partial D$ itself is a quasicircle. It has bounded turning on each unchanged subarc by the same property on $\partial D^\sharp$ and near each original corner by the two analytic sides with nondegenerate angle. A finite cover of the parameter circle by these patches has a positive Lebesgue number. Pairs of parameters closer than this number lie on a single such short subarc, and the other pairs have chord length bounded below by compactness and injectivity. This finishes the proof of Theorem~\ref{thm:rough}.
+
+\section{An evaluation by one-dimensional integrals}\label{sec:lens}
+The dimension in \eqref{eq:angle} grows with the order in the trace series. We give a second formula for the entire sum at a fixed angle. The idea is to evaluate both finite parts on one curve with two equal corners. This replaces the sum over cycles by a single orthogonal polynomial determinant.
+
+\subsection{A limit for the symmetric Meixner--Pollaczek weight}
+For $\lambda>0$ use the probability density
+\[
+ w_\lambda(x)=\frac{2^{2\lambda-1}|\Gamma(\lambda+ix)|^2}{\pi\Gamma(2\lambda)}
+ \quad(x\in\R)
+\]
+and the polynomials defined by
+\begin{equation}\label{eq:mpgf}
+ \sum_{j=0}^\infty P_j(x)z^j=(1-iz)^{-\lambda+ix}(1+iz)^{-\lambda-ix},
+ \quad
+ c_j=\frac{(2\lambda)_j}{j!},\qquad p_j=P_j/\sqrt{c_j}.
+\end{equation}
+Here $(a)_j$ is the rising factorial. These are the classical Meixner--Pollaczek polynomials at parameter $\pi/2$, with $p_j$ orthonormal, see \cite[(18.23.7)]{DLMF}. The scalar notation $P_j$ in this subsection is local. Write $\psi=\Gamma'/\Gamma$ and $\widehat h(t)=\int_\R e^{-itx}h(x)\dd x$. Define
+\begin{equation}\label{eq:mpS}
+ \mathcal S_\lambda(h)=
+ \frac1\pi\int_\R h(x)\big(\log 2-\Re\psi(\lambda+ix)\big)\dd x+
+ \frac1{4\pi^2}\int_0^\infty t|\widehat h(t)|^2\dd t .
+\end{equation}
+\begin{theorem}\label{thm:mp}
+For every real Schwartz function $h$ on $\R$,
+\[
+ \log\det\left[\int_\R p_j(x)p_k(x)e^{h(x)}w_\lambda(x)\dd x\right]_{j,k=0}^{n-1}
+ =\frac{\log n}{\pi}\int_\R h(x)\dd x+\mathcal S_\lambda(h)+o(1).
+\]
+\end{theorem}
+The quadratic term is the usual one from the strong Szeg\H{o} limit. For related results on determinants of generalized sine kernels on the line and on fluctuations from sine asymptotics see Slavnov \cite{Sl} and Lambert \cite[Theorem 1.2]{La}. We need the constant for this particular weight, with the logarithmically growing density, the Gamma phase and noncompact test functions. We include a proof using two limits of conjugated projections.
+
+\begin{proof}
+By Fourier inversion of the beta integral,
+$\int_\R e^{iux} w_\lambda(x)\dd x=\cosh^{-2\lambda}(u/2)$.
+Indeed one computes the transform of the right side by putting $v=e^u$. We obtain
+\begin{equation}\label{eq:mpft}
+ \int_\R e^{-iux}P_j(x)w_\lambda(x)\dd x
+   =c_j(-i\tanh(u/2))^j\cosh^{-2\lambda}(u/2).
+\end{equation}
+Indeed the transform of the generating function is
+$(\cosh(u/2)+iz\sinh(u/2))^{-2\lambda}$. Integrating the product of two generating functions gives $(1-zz')^{-2\lambda}$, proving orthonormality. Completeness follows because a function in $L^2(w_\lambda\dd x)$ orthogonal to all polynomials, multiplied by $w_\lambda$, has a Fourier transform analytic in a strip with all derivatives zero at the origin.
+
+\smallskip\noindent
+\emph{Density and local kernel.}
+Put $\phi_j=p_j\sqrt{w_\lambda}$ and let $\Pi_n$ project in $L^2(\R,\dd x)$ onto the first $n$ such functions. Set
+\[
+ \vartheta(x)=\arg\Gamma(\lambda+ix),\qquad
+ b_n(x)=x\log(2n)-\vartheta(x),
+\]
+using the continuous argument zero at $x=0$. We use a Darboux estimate with polynomial dependence on $x$,
+\begin{equation}\label{eq:mpDar}
+ \phi_n(x)=\sqrt{\frac{2}{\pi n}}\cos(b_n(x)-n\pi/2)
+           +O_\lambda\big(n^{-3/2}\log(2n)(1+|x|)^C\big),
+\end{equation}
+where the same bound holds for the first derivative of the difference. We give details for the uniformity in $x$. From the right side of \eqref{eq:mpgf} subtract
+\[
+ 2^{-\lambda-ix}(1-iz)^{-\lambda+ix}
+ +2^{-\lambda+ix}(1+iz)^{-\lambda-ix}.
+\]
+The second $z$ derivative of the remainder is bounded for $|z|<1$ by
+\[
+ C(1+|x|)^C e^{\pi|x|/2}|1+z^2|^{-\lambda-1}.
+\]
+An additional $x$ derivative costs a factor $C(1+|\log |1+z^2||)$. In fact near either singularity the other factor minus its value at the singularity vanishes to first order. Use Taylor's formula on the straight segment joining its linear argument to $2$. The two arguments of $1\pm iz$ have opposite signs and differ by at most $\pi/2$ since their quotient lies in the right half-plane. Moving one towards $2$ only decreases the difference. This gives the stated exponential factor also for the differentiated Taylor formula. Away from the two singularities the bounds follow directly. Cauchy's formula on $|z|=1-1/n$ now bounds the remainder coefficient, with up to one $x$ derivative, by
+$C(1+|x|)^C e^{\pi|x|/2} n^{\lambda-2}\log(2n)$,
+since the circular integral of $|1+z^2|^{-\lambda-1}$ is $O(n^\lambda)$.
+
+The principal coefficients are complex conjugates, one being
+$(-i)^n2^{-\lambda+ix}(\lambda+ix)_n/n!$. In this term
+\[
+ \frac{\Gamma(n+\lambda+ix)}{\Gamma(n+\lambda)n^{ix}}
+       =1+O((|x|+x^2)/n)
+\]
+with derivative $O((1+|x|)/n)$. For $Y$ of gamma law with shape $n+\lambda$ and unit scale, the quotient is the characteristic function of $\log(Y/n)$, whose first and second moments are $O(1/n)$ by the usual digamma and trigamma asymptotics. Taylor's inequality gives both bounds. Multiplication by $\sqrt{w_\lambda/c_n}$ and Stirling's formula now give \eqref{eq:mpDar}, with polynomial growth absorbing the derivatives of the Gamma factors.
+
+Differentiate \eqref{eq:mpgf} to get $2xP_j=(j+1)P_{j+1}+(j+2\lambda-1)P_{j-1}$ with $P_{-1}=0$. Thus $a_n=\sqrt{n(n+2\lambda-1)}/2$ is the recurrence coefficient in the Christoffel--Darboux identity
+\[
+ \Pi_n(x,y)=a_n\,\frac{\phi_n(x)\phi_{n-1}(y)-\phi_{n-1}(x)\phi_n(y)}{x-y}.
+\]
+Replacing $b_{n-1}$ by $b_n$ in the main term incurs an error controlled by \eqref{eq:mpDar}. Thus
+\begin{equation}\label{eq:mpsine}
+ \Pi_n(x,y)=\frac{\sin(b_n(x)-b_n(y))}{\pi(x-y)}
+      +O\left(\frac{\log^2(2n)}{n}(1+|x|+|y|)^C\right).
+\end{equation}
+Use the differentiated estimate for $|x-y|<1$, since the numerator error vanishes at $x=y$. In particular
+\begin{equation}\label{eq:mpmean}
+ \tr(h\Pi_n)=\frac1\pi\int_\R h(x)
+     \big(\log(2n)-\Re\psi(\lambda+ix)\big)\dd x+o(1).
+\end{equation}
+
+
+\smallskip\noindent
+\emph{A tail identity.}
+To control commutators with $h$ it suffices to know that the measures
+\[
+ \frac{n\phi_n(x)^2}{\lambda^2+x^2}\dd x
+\]
+are tight. By \eqref{eq:mpDar} their limit on compactly supported continuous functions is $\dd x/(\pi(\lambda^2+x^2))$, using the Riemann--Lebesgue lemma. To recover the full mass take the Cauchy transform at $i\lambda$. Orthogonality gives
+\[
+ \int_\R\frac{\phi_n(x)^2}{x-i\lambda}\dd x
+ =\frac{P_n(i\lambda)}{c_n}
+      \int_\R\frac{P_n(x)w_\lambda(x)}{x-i\lambda}\dd x ,
+\]
+since the difference quotient has degree less than $n$. By \eqref{eq:mpgf}, $P_n(i\lambda)=i^n c_n$. Write $(x-i\lambda)^{-1}=i\int_0^\infty e^{-\lambda u-iux}\dd u$. Applying \eqref{eq:mpft}, substituting $v=\tanh(u/2)$ and taking imaginary parts gives
+\[
+ \int_\R\frac{n\phi_n(x)^2}{\lambda^2+x^2}\dd x
+  =\frac{2n c_n}{\lambda}
+         \int_0^1\frac{v^n(1-v)^{2\lambda-1}}{1+v}\dd v\ \longrightarrow\ \frac1\lambda.
+\]
+Indeed the beta integral without $1/(1+v)$ is $1/((n+2\lambda)c_n)$ and its normalized mass concentrates at $1$. This proves tightness.
+
+\smallskip\noindent
+\emph{Two Hardy projections.}
+Let $H_\pm$ be the Fourier projections onto the positive and negative half-lines, and let $U_n$ be multiplication by $e^{ib_n}$. The sine kernel in \eqref{eq:mpsine} is the distribution kernel of
+\[
+ U_n^*H_+U_n+U_n H_- U_n^*-I,
+\]
+as follows from the principal value kernels $\pm i/(2\pi(x-y))$ off the diagonal. Consequently
+\begin{align}
+ U_n\Pi_n U_n^*&\longrightarrow H_+,\qquad
+ U_n^*\Pi_n U_n\longrightarrow H_-
+                   &&\text{strongly},\label{eq:mpstrong}\\
+ [h,\Pi_n]&=U_n^*[h,H_+]U_n+U_n[h,H_-]U_n^*+o_{\rm HS}(1).
+ \label{eq:mpcom}
+\end{align}
+For the first line, $U_n^2 H_- (U_n^*)^2\to I$ strongly by Fourier translation, since the multiplication by the fixed phase $e^{-2i\vartheta}$ commutes with the modulation. The opposite edge works the same way. Thus the local kernel estimate proves weak convergence on compactly supported functions, hence everywhere by boundedness. Weak convergence of orthogonal projections to an orthogonal projection gives strong convergence. For the second line, the kernel comparison gives Hilbert--Schmidt convergence on compact squares. Outside use
+\[
+ \left|\frac{h(x)-h(y)}{x-y}\right|
+ \le C_h(1+x^2)^{-1/2}(1+y^2)^{-1/2}
+\]
+by rapid decrease and the mean value theorem. The Christoffel--Darboux identity and the tightness just proved control the tails uniformly. The same bound works directly for the two modulated Hardy commutators.
+
+\smallskip\noindent
+\emph{Exponential changes of measure.}
+For $0\le s\le1$ put $E=e^{sh/2}$. For any orthogonal projection $P$ let
+\[
+ \mathcal A_s(P)=E P\big(I+P(E^2-I)P\big)^{-1}P E.
+\]
+This is the orthogonal projection onto $E\operatorname{ran}P$. All inverses are bounded uniformly in $P,s$ by $\max(1,\|E^{-2}\|_\infty)$. Write $\Phi_n(s)$ for the log determinant in the theorem with $h$ replaced by $sh$. Differentiating the finite Gram matrix gives
+\[
+ \Phi_n'(s)=\tr\big(h\mathcal A_s(\Pi_n)\big),\qquad
+ \Phi_n''(s)=\tfrac12\|[h,\mathcal A_s(\Pi_n)]\|_{\rm HS}^2,
+\]
+since the second derivative is the trace of $h^2\mathcal A_s-h\mathcal A_s h\mathcal A_s$.
+
+Equation \eqref{eq:mpcom} remains true with each projection $P$ replaced by $\mathcal A_s(P)$. Indeed, expand the commutator by the product rule, using $[h,B^{-1}]=-B^{-1}[h,B]B^{-1}$. Each term contains a single $[h,\Pi_n]$. All other factors are uniformly bounded and, when conjugated as in \eqref{eq:mpstrong}, converge strongly together with their adjoints to the corresponding factors for $H_\pm$. The inverse identity gives this also for the inverses. Multiplication on either side of a fixed Hilbert--Schmidt operator then gives convergence in Hilbert--Schmidt norm by finite-rank approximation. Applying this to the two terms in \eqref{eq:mpcom} proves the assertion. The two resulting terms are asymptotically orthogonal in Hilbert--Schmidt inner product by the Riemann--Lebesgue lemma applied to the product of their kernels.
+
+Finally $\mathcal A_s(H_\pm)$ is unitarily conjugate to $H_\pm$ by a multiplication operator. Indeed $H_\pm h$ is bounded with real part $h/2$ since $h$ is real and $\widehat h$ integrable. The functions $e^{\pm s(H_+h)}$ are inverse bounded multipliers of the positive Hardy space, as is seen by expanding the exponential and using Fourier support. Thus $E\operatorname{ran}H_+$ equals $\operatorname{ran}H_+$ multiplied by the unimodular function $E\exp(-sH_+h)$. The other sign follows by conjugation. These multipliers commute with $h$, so
+\[
+ \lim_{n\to\infty}\Phi_n''(s)
+  =\tfrac12\sum_{\pm}\|[h,H_\pm]\|_{\rm HS}^2
+  =\frac{1}{2\pi^2}\int_0^\infty t|\widehat h(t)|^2\dd t .
+\]
+The last equality follows in Fourier variables by integrating over the two opposite quadrants. The product rule estimate bounds $\Phi_n''$ uniformly for $0\le s\le1$. Integrating against $1-s$, using $\Phi_n(0)=0$ and \eqref{eq:mpmean} for $\Phi_n'(0)$, proves the theorem.
+\end{proof}
+
+
+\subsection{The two-corner domain}
+For $0<\gamma<2$, $\alpha=2-\gamma$, let $D^{[\gamma]}$ have exterior and interior maps
+\begin{equation}\label{eq:lensmaps}
+ g(z)=\gamma\coth(\gamma\operatorname{arctanh}(1/z)),\qquad
+ f(z)=\gamma\tanh(\alpha\operatorname{arctanh} z).
+\end{equation}
+Indeed $f$ and $g$ are obtained by applying $v\mapsto\gamma(v-1)/(v+1)$ to
+$\big((1+z)/(1-z)\big)^\alpha$ on the disk and
+$-\big((z+1)/(z-1)\big)^\gamma$ on the exterior, respectively. The two sectors are complementary. The sides are circular arcs with corners at $\pm\gamma$ for $\gamma\ne1$. The capacity is $1$ and $f'(0)=\gamma\alpha$.
+
+Put $u=\pi x/\gamma$ and
+\begin{equation}\label{eq:lensh}
+ h_\gamma(x)=\log\frac{\sinh(\alpha u)\sinh(\gamma u)}{\sinh^2u},
+ \qquad m_\gamma(x)=\frac{\sinh((\gamma-1)u)}{\sinh u}.
+\end{equation}
+Values at zero are taken by continuity. In particular $h_\gamma=\log(1-m_\gamma^2)$ is real and Schwartz. For $t>0$ its Fourier transform is
+\begin{equation}\label{eq:lensfour}
+ \widehat h_\gamma(t)=-\frac{\pi}{t}
+ \left(\coth\frac{\gamma t}{2\alpha}+\coth\frac{t}{2}
+                         -2\coth\frac{\gamma t}{2}\right).
+\end{equation}
+To see this expand $\log(1-e^{-2s|x|})$ for $s>0$, integrate termwise by absolute summability of the integrals and sum the partial fractions of $\coth$. This gives $2s/t^2-(\pi/t)\coth(\pi t/(2s))$ for each such transform. The linear combination cancels the terms $2s/t^2$.
+
+\begin{proposition}\label{prop:lens}
+With $p_j$ from \eqref{eq:mpgf} at $\lambda=1$ one has the exact identity
+\[
+ \det(I-P_nBB^*P_n)
+ =\det\left[\int_\R p_j p_k e^{h_\gamma}w_1\dd x\right]_{j,k=0}^{n-1}
+ \qquad\text{on } D^{[\gamma]}.
+\]
+In particular $C_{D^{[\gamma]}}=-\mathcal S_1(h_\gamma)$.
+\end{proposition}
+\begin{proof}
+For small real $p,q$ put $v=\operatorname{arctanh} q-\operatorname{arctanh} p$. Taking the mixed derivative in $p,q$ of the negative logarithm in the Grunsky expansion at $z=1/p,w=1/q$ gives
+\[
+ \sum_{j,k\ge0}\sqrt{(j+1)(k+1)} B_{j+1,k+1}p^j q^k
+ =\frac{1/\sinh^2 v-\gamma^2/\sinh^2(\gamma v)}
+        {(1-p^2)(1-q^2)} .
+\]
+Here $w_1(x)=2x/\sinh(\pi x)$ and
+\[
+ \int_\R e^{2ixv}m_\gamma(x) w_1(x)\dd x
+     =\frac1{\sinh^2 v}-\frac{\gamma^2}{\sinh^2(\gamma v)} .
+\]
+In fact the product in the integral is $2x(\coth(\pi x/\gamma)-\coth(\pi x))$. On $x>0$ expand the two hyperbolic cotangents in exponentials after canceling their constant terms. Integration over the two half-lines gives the difference of the sums of $(\pi k/\gamma-iv)^{-2}$ and $(\pi k-iv)^{-2}$ over nonzero integers $k$. The omitted terms at $k=0$ agree, so the partial fractions of $\csc^2$ give the identity. Both singularities at $v=0$ cancel in the difference.
+
+Apply \eqref{eq:mpgf} at $-ip,iq$ and compare coefficients, using $c_j=j+1$ for $\lambda=1$. Thus $B_{j+1,k+1}=(-i)^j i^k\int p_jp_k m_\gamma w_1\dd x$. The diagonal phases commute with the cutoff. By completeness, squaring the multiplication operator replaces $m_\gamma$ by $m_\gamma^2$ before compression. This proves the identity. Now Theorem~\ref{thm:mp} gives the assertion on the constant since
+$-\widehat h_\gamma(0)/\pi=(\alpha+\alpha^{-1}-2)/3$ by \eqref{eq:lensfour}.
+\end{proof}
+
+\subsection{One-dimensional formula for the universal correction}
+Use the pairs $(a,\sigma)=(\alpha,+1),(\gamma,-1)$ and put
+\[
+ A_a=2^{1-a}\gamma,\qquad d_{a,+}=1,\qquad d_{a,-}=a,\qquad
+ v_{a,\sigma}=(a-1)\log 2-\log d_{a,\sigma}.
+\]
+With $c_a^0=\cos(\pi a/2)$ define the real functions and numbers
+\begin{align*}
+ V_{a,\sigma}(x)
+ &=v_{a,\sigma}+\tfrac12\log\big(1+2\sigma c_a^0 e^{-a|x|}+e^{-2a|x|}\big)
+                       -\tfrac a2\log(1+e^{-2|x|}),\\
+ J_{a,\sigma}
+ &=-\frac{\sigma a\sin(\pi a/2)}{\pi}
+      \int_\R\frac{V_{a,\sigma}(x)}{\cosh(ax)+\sigma c_a^0}\dd x,\\
+ E_{a,\sigma}
+ &=(a-1)^2\left(\frac{2}{a}\log A_a-2\log2\right)
+               +8(a-1)v_{a,\sigma}+4J_{a,\sigma}.
+\end{align*}
+\begin{corollary}\label{cor:oned}
+For $0<\gamma<2$ put
+\[
+ \mathcal L_\gamma=\frac1{12}
+ \left(E_{\alpha,+}+E_{\gamma,-}+4\log(\alpha\gamma)
+       +\frac{4(\gamma-1)^2}{\alpha\gamma}
+           \log\frac{\alpha^2}{A_\gamma\RR_\gamma}\right).
+\]
+Then $C_{D^{[\gamma]}}^{\rm ext}=\mathcal L_\gamma$ and
+\begin{equation}\label{eq:Tclosed}
+ \boxed{\displaystyle\mathcal T(\gamma)
+      =-\tfrac12\left(\mathcal S_1(h_\gamma)+\mathcal L_\gamma\right).}
+\end{equation}
+\end{corollary}
+\begin{proof}
+In the unit disk write
+\[
+ V(z)=\log\left|
+  \frac{(1+z)^a+\sigma(1-z)^a}{2d_{a,\sigma}z^{(1-\sigma)/2}}\right|.
+\]
+The analytic quotient is zero-free, with the singularity at zero removed. This follows from the half-plane power description. One has $V(0)=0$, $V(\pm1)=v_{a,\sigma}$. Its gradient is $O(1+|z\mp1|^{a-1})$ near the two endpoints. On the upper semicircle $z=e^{i\theta}$ the change $x=\log\tan(\theta/2)$ gives $V(z)=V_{a,\sigma}(x)$. Taking the angular derivative of the argument of the analytic quotient gives
+\[
+ \partial_n V\dd\theta
+ =\left(\frac a2-\frac{1-\sigma}{2}\right)\dd\theta
+   -\frac{\sigma a\sin(\pi a/2)}{2(\cosh(ax)+\sigma c_a^0)}\dd x.
+\]
+Indeed $(1-z)/(1+z)=-i e^x$ there. Since $V$ has mean zero on the circle, Green's formula and symmetry give $\EE_\D(V)=J_{a,\sigma}$.
+
+Write $L_2(z)=\log|1-z^2|$. Direct differentiation of \eqref{eq:lensmaps} shows that
+$\log|f'(z)/f'(0)|$ and $\log|g'(1/z)|$ are $(a-1)L_2-2V$ for the respective pairs. By conformal invariance these give the two integrals in the physical finite part \eqref{eq:raw}. At both prevertices the modulus of the leading corner coefficient is $A_a$ from \eqref{eq:lensmaps}, so the physical holes of radius $\epsilon$ correspond to holes of radius $\delta=(\epsilon/A_a)^{1/a}$ up to relative $o(1)$. By the calculation of \eqref{eq:cross},
+$\langle L_2,V\rangle=-2v_{a,\sigma}$, and the energy of $L_2$ off the two holes is $2\log(1/\delta)-2\log2+o(1)$. In the latter identity the cross integral of the two point logarithms is $-\log2$. All terms near the holes involving derivatives of $V$ are integrable by the gradient bound. This gives $E_{a,\sigma}$ as the respective finite part. Theorem~\ref{thm:L} proves the first formula in the corollary. Proposition~\ref{prop:lens} and \eqref{eq:totalhard}, with two equal contributions, prove the second.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{AIM}
+K. Astala, T. Iwaniec and G. Martin,
+\emph{Elliptic Partial Differential Equations and Quasiconformal Mappings in the Plane},
+Princeton University Press, 2009.
+
+
+\bibitem{AKR}
+C. L. Aldana, K. Kirsten and J. Rowlett,
+\emph{Polyakov formulas for conical singularities in two dimensions},
+\href{https://arxiv.org/abs/2010.02776}{arXiv:2010.02776}.
+\bibitem{AS}
+E. Aurell and P. Salomonson,
+\emph{On functional determinants of Laplacians in polygons and simplices},
+\href{https://arxiv.org/abs/hep-th/9304031}{arXiv:hep-th/9304031}.
+\bibitem{Brolin}
+A. Brolin,
+\href{https://kth.diva-portal.org/smash/get/diva2:1859952/FULLTEXT01.pdf}{\emph{M\"obius and Loewner energy on curves with corners}},
+KTH, 2023.
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\emph{Hahn class: generating functions},
+\href{https://dlmf.nist.gov/18.23.E7}{Eq.~18.23.7}.
+\bibitem{Dub}
+J. Dub\'edat,
+\emph{SLE and the free field: Partition functions and couplings},
+\href{https://arxiv.org/abs/0712.3018}{arXiv:0712.3018}.
+\bibitem{JV}
+K. Johansson and F. Viklund,
+\emph{Coulomb gas and the Grunsky operator on a Jordan domain with corners},
+Invent. Math. \textbf{245} (2026), 631--704,
+\href{https://doi.org/10.1007/s00222-026-01417-5}{doi:10.1007/s00222-026-01417-5}.
+\bibitem{K}
+V. Kalvin, \emph{Corner contributions to Neumann jump determinants: three model calculations and a BFK conjecture},
+\href{https://arxiv.org/abs/2607.23912}{arXiv:2607.23912}.
+\bibitem{KP}
+V. Kalvin,
+\emph{Determinants of Dirichlet and Neumann Laplacians on constant curvature surfaces with geodesic polygonal boundary},
+\href{https://arxiv.org/abs/2610.35383}{arXiv:2610.35383}.
+\bibitem{KK}
+A. Kokotov and D. Korikov,
+\emph{On a polygon version of Wiegmann--Zabrodin formula},
+\href{https://arxiv.org/abs/2503.13718}{arXiv:2503.13718}.
+\bibitem{Kr}
+E. Krusell,
+\emph{The $\rho$-Loewner energy: Large deviations, minimizers, and alternative descriptions},
+\href{https://arxiv.org/abs/2410.08969}{arXiv:2410.08969}.
+\bibitem{KrHeat}
+E. Krusell,
+\emph{Polyakov--Alvarez formula for curvilinear polygonal domains with slits},
+\href{https://arxiv.org/abs/2501.07682}{arXiv:2501.07682}.
+\bibitem{La}
+G. Lambert,
+\emph{Mesoscopic fluctuations for unitary invariant ensembles},
+\href{https://arxiv.org/abs/1510.03641}{arXiv:1510.03641}.
+\bibitem{LW}
+G. F. Lawler and W. Werner,
+\emph{The Brownian loop soup},
+\href{https://arxiv.org/abs/math/0304419}{arXiv:math/0304419}.
+\bibitem{Lehman}
+R. S. Lehman,
+\href{https://msp.org/pjm/1957/7-3/pjm-v7-n3-p12-p.pdf}{\emph{Development of the mapping function at an analytic corner}},
+Pacific J. Math. \textbf{7} (1957), 1437--1449.
+\bibitem{NRS}
+M. Nursultanov, J. Rowlett and D. Sher,
+\emph{The heat kernel on curvilinear polygonal domains in surfaces},
+\href{https://arxiv.org/abs/1905.00259}{arXiv:1905.00259}.
+\bibitem{P}
+A. Pushnitski,
+\emph{The spectral density of Hardy kernel matrices},
+\href{https://arxiv.org/abs/2103.12642}{arXiv:2103.12642}.
+\bibitem{PW}
+E. Peltola and Y. Wang,
+\emph{Large deviations of multichordal $\mathrm{SLE}_{0+}$, real rational functions, and zeta-regularized determinants of Laplacians},
+\href{https://doi.org/10.4171/JEMS/1274}{doi:10.4171/JEMS/1274}.
+Theorem numbers follow \href{https://arxiv.org/abs/2006.08574}{arXiv:2006.08574}.
+\bibitem{Sl}
+N. A. Slavnov, \emph{Integral operators with the generalized sine-kernel on the real axis},
+\href{https://arxiv.org/abs/1005.5047}{arXiv:1005.5047}.
+\bibitem{TT}
+L. A. Takhtajan and L.-P. Teo,
+\emph{Weil--Petersson metric on the universal Teichm\"uller space. II. K\"ahler potential and period mapping},
+\href{https://arxiv.org/abs/math/0406408}{arXiv:math/0406408}.
+\bibitem{Va}
+D. V. Vassilevich, \emph{Heat kernel expansion: user's manual},
+\href{https://arxiv.org/abs/hep-th/0306138}{arXiv:hep-th/0306138}.
+\bibitem{W}
+Y. Wang, \emph{Equivalent descriptions of the Loewner energy},
+Invent. Math. \textbf{218} (2019), 573--621,
+\href{https://arxiv.org/abs/1802.01999}{arXiv:1802.01999}.
+\end{thebibliography}
+\end{document}
